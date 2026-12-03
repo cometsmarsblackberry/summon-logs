@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Team Fortress 2:n MGE-kaksintaistelujen lokit."
+  },
+  "nav": {
+    "use_dark_mode": "Käytä tummaa tilaa",
+    "use_light_mode": "Käytä vaaleaa tilaa"
+  },
+  "footer": {
+    "credits": "Lokisivut on muokattu {mge_tf}-sivuston pohjalta. Lokit jäsennetään {parser}-kirjastolla.",
+    "source_code": "Lähdekoodi (AGPL-3.0)",
+    "language": "Kieli",
+    "privacy": "Tietosuoja"
+  },
+  "common": {
+    "aborted": "Keskeytetty",
+    "previous": "Edellinen",
+    "next": "Seuraava"
+  },
+  "home": {
+    "title": "Ottelulokit",
+    "subtitle": "Viimeisimmät MGE-kaksintaistelujen lokit.",
+    "col_match": "Ottelu",
+    "col_map": "Kartta",
+    "col_format": "Muoto",
+    "col_date": "Päivämäärä",
+    "showing": "Lokit {start}–{end}, yhteensä {total}",
+    "logs_for": "Pelaajan {player} lokit",
+    "clear_filter": "Poista suodatin",
+    "empty": "Ottelulokeja ei ole vielä lähetetty.",
+    "aborted_match": "Keskeytetty ottelu",
+    "match_number": "Ottelu #{id}"
+  },
+  "log": {
+    "match_log": "Otteluloki",
+    "defeated": "{winners} voitti, vastassa {losers}",
+    "aborted_no_winner": "Ottelu keskeytettiin. Voittajaa ei kirjattu.",
+    "match_aborted": "Ottelu keskeytetty",
+    "no_result": "Lopputulosta ei kirjattu.",
+    "damage": "Vahinko",
+    "accuracy": "Osumatarkkuus",
+    "kills": "Tapot",
+    "winner": "Voittaja",
+    "weapons": "Aseet",
+    "col_weapon": "Ase",
+    "col_kills_short": "Tapot",
+    "col_damage_short": "Vahinko",
+    "col_accuracy_short": "Tark.",
+    "match_flow": "Ottelun kulku",
+    "duration": "{minutes} min {seconds} s",
+    "download_raw": "Lataa raakaloki",
+    "kill_events": "Tapot",
+    "kill_events_count": "{count} tappoa",
+    "detailed_log": "Yksityiskohtainen loki",
+    "col_time": "Aika",
+    "col_killer": "Tappaja",
+    "col_victim": "Uhri",
+    "col_flags": "Merkit",
+    "headshot": "Pääosuma",
+    "airshot": "Ilmaosuma",
+    "finished_off": "Ympäristö",
+    "chat_log": "Chattiloki",
+    "team_chat": "JOUKKUE"
+  },
+  "error": {
+    "not_found_heading": "404 Ei löydy",
+    "not_found_message": "Tätä sivua ei ole olemassa.",
+    "heading": "Virhe {status}",
+    "message": "Jokin meni vikaan.",
+    "back_home": "Takaisin kotisivulle"
+  },
+  "privacy": {
+    "heading": "Tietosuojakäytäntö",
+    "english_only": "Tämä käytäntö on saatavilla vain englanniksi."
+  }
+}

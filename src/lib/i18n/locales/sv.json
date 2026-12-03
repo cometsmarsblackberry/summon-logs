@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Loggar från MGE-dueller i Team Fortress 2."
+  },
+  "nav": {
+    "use_dark_mode": "Använd mörkt läge",
+    "use_light_mode": "Använd ljust läge"
+  },
+  "footer": {
+    "credits": "Loggsidorna är anpassade från {mge_tf}. Loggarna tolkas med {parser}.",
+    "source_code": "Källkod (AGPL-3.0)",
+    "language": "Språk",
+    "privacy": "Integritet"
+  },
+  "common": {
+    "aborted": "Avbruten",
+    "previous": "Föregående",
+    "next": "Nästa"
+  },
+  "home": {
+    "title": "Matchloggar",
+    "subtitle": "De senaste loggarna från MGE-dueller.",
+    "col_match": "Match",
+    "col_map": "Karta",
+    "col_format": "Format",
+    "col_date": "Datum",
+    "showing": "Visar {start} till {end} av {total} loggar",
+    "logs_for": "Visar loggar för {player}",
+    "clear_filter": "Rensa filter",
+    "empty": "Inga matchloggar har laddats upp ännu.",
+    "aborted_match": "Avbruten match",
+    "match_number": "Match #{id}"
+  },
+  "log": {
+    "match_log": "Matchlogg",
+    "defeated": "{winners} besegrade {losers}",
+    "aborted_no_winner": "Matchen avbröts. Ingen vinnare registrerades.",
+    "match_aborted": "Matchen avbröts",
+    "no_result": "Inget slutresultat registrerades.",
+    "damage": "Skada",
+    "accuracy": "Träffsäkerhet",
+    "kills": "Kills",
+    "winner": "Vinnare",
+    "weapons": "Vapen",
+    "col_weapon": "Vapen",
+    "col_kills_short": "Kills",
+    "col_damage_short": "Skada",
+    "col_accuracy_short": "Träff",
+    "match_flow": "Matchförlopp",
+    "duration": "{minutes} min {seconds} s",
+    "download_raw": "Ladda ner rålogg",
+    "kill_events": "Kills",
+    "kill_events_count": "{count} kills",
+    "detailed_log": "Detaljerad logg",
+    "col_time": "Tid",
+    "col_killer": "Angripare",
+    "col_victim": "Offer",
+    "col_flags": "Flaggor",
+    "headshot": "Huvudskott",
+    "airshot": "Luftskott",
+    "finished_off": "Miljön",
+    "chat_log": "Chattlogg",
+    "team_chat": "LAG"
+  },
+  "error": {
+    "not_found_heading": "404 Hittades inte",
+    "not_found_message": "Denna sida finns inte.",
+    "heading": "Fel {status}",
+    "message": "Något gick fel.",
+    "back_home": "Tillbaka till startsidan"
+  },
+  "privacy": {
+    "heading": "Integritetspolicy",
+    "english_only": "Den här policyn finns bara på engelska."
+  }
+}

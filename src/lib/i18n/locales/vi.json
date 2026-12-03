@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Nhật ký đấu MGE của Team Fortress 2."
+  },
+  "nav": {
+    "use_dark_mode": "Dùng chế độ tối",
+    "use_light_mode": "Dùng chế độ sáng"
+  },
+  "footer": {
+    "credits": "Trang nhật ký được điều chỉnh từ {mge_tf}. Nhật ký được phân tích bằng {parser}.",
+    "source_code": "Mã nguồn (AGPL-3.0)",
+    "language": "Ngôn ngữ",
+    "privacy": "Quyền riêng tư"
+  },
+  "common": {
+    "aborted": "Đã hủy",
+    "previous": "Trước",
+    "next": "Sau"
+  },
+  "home": {
+    "title": "Nhật ký trận đấu",
+    "subtitle": "Nhật ký đấu MGE gần đây.",
+    "col_match": "Trận đấu",
+    "col_map": "Bản đồ",
+    "col_format": "Thể thức",
+    "col_date": "Ngày",
+    "showing": "Hiển thị {start} đến {end} trong tổng số {total} nhật ký",
+    "logs_for": "Hiển thị nhật ký của {player}",
+    "clear_filter": "Xóa bộ lọc",
+    "empty": "Chưa có nhật ký trận đấu nào được tải lên.",
+    "aborted_match": "Trận đấu đã hủy",
+    "match_number": "Trận #{id}"
+  },
+  "log": {
+    "match_log": "Nhật ký trận đấu",
+    "defeated": "{winners} đánh bại {losers}",
+    "aborted_no_winner": "Trận đấu đã bị hủy. Không có người thắng.",
+    "match_aborted": "Trận đấu đã bị hủy",
+    "no_result": "Không có kết quả cuối cùng.",
+    "damage": "Sát thương",
+    "accuracy": "Độ chính xác",
+    "kills": "Hạ gục",
+    "winner": "Người thắng",
+    "weapons": "Vũ khí",
+    "col_weapon": "Vũ khí",
+    "col_kills_short": "K",
+    "col_damage_short": "ST",
+    "col_accuracy_short": "CX",
+    "match_flow": "Diễn biến trận đấu",
+    "duration": "{minutes} phút {seconds} giây",
+    "download_raw": "Tải nhật ký gốc",
+    "kill_events": "Lượt hạ gục",
+    "kill_events_count": "{count} lượt hạ gục",
+    "detailed_log": "Nhật ký chi tiết",
+    "col_time": "Giờ",
+    "col_killer": "Người hạ gục",
+    "col_victim": "Nạn nhân",
+    "col_flags": "Loại",
+    "headshot": "Bắn trúng đầu",
+    "airshot": "Bắn trúng trên không",
+    "finished_off": "Kết liễu",
+    "chat_log": "Nhật ký trò chuyện",
+    "team_chat": "ĐỘI"
+  },
+  "error": {
+    "not_found_heading": "404 Không tìm thấy",
+    "not_found_message": "Trang này không tồn tại.",
+    "heading": "Lỗi {status}",
+    "message": "Đã xảy ra lỗi.",
+    "back_home": "Về trang chủ"
+  },
+  "privacy": {
+    "heading": "Chính sách Bảo mật",
+    "english_only": "Chính sách này chỉ có bằng tiếng Anh."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Team Fortress 2 MGE 대결 로그."
+  },
+  "nav": {
+    "use_dark_mode": "다크 모드 사용",
+    "use_light_mode": "라이트 모드 사용"
+  },
+  "footer": {
+    "credits": "로그 페이지는 {mge_tf}의 페이지를 바탕으로 만들었습니다. 로그는 {parser}로 분석합니다.",
+    "source_code": "소스 코드 (AGPL-3.0)",
+    "language": "언어",
+    "privacy": "개인정보"
+  },
+  "common": {
+    "aborted": "중단됨",
+    "previous": "이전",
+    "next": "다음"
+  },
+  "home": {
+    "title": "경기 로그",
+    "subtitle": "최근 MGE 대결 로그.",
+    "col_match": "경기",
+    "col_map": "맵",
+    "col_format": "형식",
+    "col_date": "날짜",
+    "showing": "전체 {total}개 중 {start}–{end}개 표시",
+    "logs_for": "{player}의 로그 표시 중",
+    "clear_filter": "필터 해제",
+    "empty": "아직 업로드된 경기 로그가 없습니다.",
+    "aborted_match": "중단된 경기",
+    "match_number": "경기 #{id}"
+  },
+  "log": {
+    "match_log": "경기 로그",
+    "defeated": "{winners}, {losers}에게 승리",
+    "aborted_no_winner": "경기가 중단되었습니다. 기록된 승자가 없습니다.",
+    "match_aborted": "경기 중단",
+    "no_result": "기록된 최종 결과가 없습니다.",
+    "damage": "피해량",
+    "accuracy": "명중률",
+    "kills": "킬",
+    "winner": "승자",
+    "weapons": "무기",
+    "col_weapon": "무기",
+    "col_kills_short": "킬",
+    "col_damage_short": "피해량",
+    "col_accuracy_short": "명중률",
+    "match_flow": "경기 흐름",
+    "duration": "{minutes}분 {seconds}초",
+    "download_raw": "원본 로그 다운로드",
+    "kill_events": "킬 기록",
+    "kill_events_count": "킬 {count}개",
+    "detailed_log": "상세 로그",
+    "col_time": "시간",
+    "col_killer": "처치자",
+    "col_victim": "피해자",
+    "col_flags": "구분",
+    "headshot": "헤드샷",
+    "airshot": "에어샷",
+    "finished_off": "마무리",
+    "chat_log": "채팅 로그",
+    "team_chat": "팀"
+  },
+  "error": {
+    "not_found_heading": "404 Not Found",
+    "not_found_message": "이 페이지는 존재하지 않습니다.",
+    "heading": "오류 {status}",
+    "message": "문제가 발생했습니다.",
+    "back_home": "홈으로 돌아가기"
+  },
+  "privacy": {
+    "heading": "개인정보 처리방침",
+    "english_only": "이 방침은 영어로만 제공됩니다."
+  }
+}

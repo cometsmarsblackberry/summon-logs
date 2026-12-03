@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Team Fortress 2 MGE duel logs."
+  },
+  "nav": {
+    "use_dark_mode": "Use dark mode",
+    "use_light_mode": "Use light mode"
+  },
+  "footer": {
+    "credits": "Log pages adapted from {mge_tf}. Logs parsed with {parser}.",
+    "source_code": "Source code (AGPL-3.0)",
+    "language": "Language",
+    "privacy": "Privacy"
+  },
+  "common": {
+    "aborted": "Aborted",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "home": {
+    "title": "Match Logs",
+    "subtitle": "Recent MGE duel logs.",
+    "col_match": "Match",
+    "col_map": "Map",
+    "col_format": "Format",
+    "col_date": "Date",
+    "showing": "Showing {start} to {end} of {total} logs",
+    "logs_for": "Showing logs for {player}",
+    "clear_filter": "Clear filter",
+    "empty": "No match logs have been uploaded yet.",
+    "aborted_match": "Aborted match",
+    "match_number": "Match #{id}"
+  },
+  "log": {
+    "match_log": "Match Log",
+    "defeated": "{winners} defeated {losers}",
+    "aborted_no_winner": "Match aborted. No winner recorded.",
+    "match_aborted": "Match Aborted",
+    "no_result": "No final result recorded.",
+    "damage": "Damage",
+    "accuracy": "Accuracy",
+    "kills": "Kills",
+    "winner": "Winner",
+    "weapons": "Weapons",
+    "col_weapon": "Weapon",
+    "col_kills_short": "K",
+    "col_damage_short": "DA",
+    "col_accuracy_short": "Acc",
+    "match_flow": "Match Flow",
+    "duration": "{minutes}m {seconds}s",
+    "download_raw": "Download Raw Log",
+    "kill_events": "Kill Events",
+    "kill_events_count": "{count} kill events",
+    "detailed_log": "Detailed log",
+    "col_time": "Time",
+    "col_killer": "Killer",
+    "col_victim": "Victim",
+    "col_flags": "Flags",
+    "headshot": "Headshot",
+    "airshot": "Airshot",
+    "finished_off": "Finished off",
+    "chat_log": "Chat Log",
+    "team_chat": "TEAM"
+  },
+  "error": {
+    "not_found_heading": "404 Not Found",
+    "not_found_message": "This page doesn't exist.",
+    "heading": "Error {status}",
+    "message": "Something went wrong.",
+    "back_home": "Back to home"
+  },
+  "privacy": {
+    "heading": "Privacy policy",
+    "english_only": "This policy is available in English only."
+  }
+}

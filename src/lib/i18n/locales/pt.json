@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Registros de duelos MGE de Team Fortress 2."
+  },
+  "nav": {
+    "use_dark_mode": "Usar modo escuro",
+    "use_light_mode": "Usar modo claro"
+  },
+  "footer": {
+    "credits": "Páginas de registros adaptadas do {mge_tf}. Registros analisados com o {parser}.",
+    "source_code": "Código-fonte (AGPL-3.0)",
+    "language": "Idioma",
+    "privacy": "Privacidade"
+  },
+  "common": {
+    "aborted": "Abortada",
+    "previous": "Anterior",
+    "next": "Próxima"
+  },
+  "home": {
+    "title": "Registros de partidas",
+    "subtitle": "Registros recentes de duelos MGE.",
+    "col_match": "Partida",
+    "col_map": "Mapa",
+    "col_format": "Formato",
+    "col_date": "Data",
+    "showing": "Mostrando {start} a {end} de {total} registros",
+    "logs_for": "Mostrando registros de {player}",
+    "clear_filter": "Limpar filtro",
+    "empty": "Nenhum registro de partida foi enviado ainda.",
+    "aborted_match": "Partida abortada",
+    "match_number": "Partida #{id}"
+  },
+  "log": {
+    "match_log": "Registro da partida",
+    "defeated": "Vitória de {winners} sobre {losers}",
+    "aborted_no_winner": "Partida abortada. Nenhum vencedor registrado.",
+    "match_aborted": "Partida abortada",
+    "no_result": "Nenhum resultado final registrado.",
+    "damage": "Dano",
+    "accuracy": "Precisão",
+    "kills": "Abates",
+    "winner": "Vencedor",
+    "weapons": "Armas",
+    "col_weapon": "Arma",
+    "col_kills_short": "Abates",
+    "col_damage_short": "Dano",
+    "col_accuracy_short": "Prec.",
+    "match_flow": "Fluxo da partida",
+    "duration": "{minutes} min {seconds} s",
+    "download_raw": "Baixar registro bruto",
+    "kill_events": "Abates",
+    "kill_events_count": "{count} abates",
+    "detailed_log": "Registro detalhado",
+    "col_time": "Hora",
+    "col_killer": "Atacante",
+    "col_victim": "Vítima",
+    "col_flags": "Marcas",
+    "headshot": "Tiro na cabeça",
+    "airshot": "Tiro aéreo",
+    "finished_off": "Finalizado",
+    "chat_log": "Registro do chat",
+    "team_chat": "EQUIPE"
+  },
+  "error": {
+    "not_found_heading": "404 Não encontrado",
+    "not_found_message": "Esta página não existe.",
+    "heading": "Erro {status}",
+    "message": "Algo deu errado.",
+    "back_home": "Voltar ao início"
+  },
+  "privacy": {
+    "heading": "Política de Privacidade",
+    "english_only": "Esta política está disponível apenas em inglês."
+  }
+}

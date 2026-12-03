@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Team Fortress 2のMGEデュエルのログ。"
+  },
+  "nav": {
+    "use_dark_mode": "ダークモードを使用",
+    "use_light_mode": "ライトモードを使用"
+  },
+  "footer": {
+    "credits": "ログページは{mge_tf}を基にしています。ログの解析には{parser}を使用しています。",
+    "source_code": "ソースコード (AGPL-3.0)",
+    "language": "言語",
+    "privacy": "プライバシー"
+  },
+  "common": {
+    "aborted": "中断",
+    "previous": "前へ",
+    "next": "次へ"
+  },
+  "home": {
+    "title": "試合ログ",
+    "subtitle": "最近のMGEデュエルのログ。",
+    "col_match": "試合",
+    "col_map": "マップ",
+    "col_format": "形式",
+    "col_date": "日時",
+    "showing": "{total}件中 {start}〜{end}件を表示",
+    "logs_for": "{player} のログを表示中",
+    "clear_filter": "フィルターを解除",
+    "empty": "まだ試合ログはアップロードされていません。",
+    "aborted_match": "中断された試合",
+    "match_number": "試合 #{id}"
+  },
+  "log": {
+    "match_log": "試合ログ",
+    "defeated": "{winners} が {losers} に勝利",
+    "aborted_no_winner": "試合は中断されました。勝者は記録されていません。",
+    "match_aborted": "試合中断",
+    "no_result": "最終結果は記録されていません。",
+    "damage": "ダメージ",
+    "accuracy": "命中率",
+    "kills": "キル",
+    "winner": "勝者",
+    "weapons": "武器",
+    "col_weapon": "武器",
+    "col_kills_short": "キル",
+    "col_damage_short": "ダメージ",
+    "col_accuracy_short": "命中率",
+    "match_flow": "試合の流れ",
+    "duration": "{minutes}分{seconds}秒",
+    "download_raw": "生ログをダウンロード",
+    "kill_events": "キル履歴",
+    "kill_events_count": "キル {count}件",
+    "detailed_log": "詳細ログ",
+    "col_time": "時刻",
+    "col_killer": "キラー",
+    "col_victim": "犠牲者",
+    "col_flags": "種別",
+    "headshot": "ヘッドショット",
+    "airshot": "エアショット",
+    "finished_off": "とどめ",
+    "chat_log": "チャットログ",
+    "team_chat": "チーム"
+  },
+  "error": {
+    "not_found_heading": "404 Not Found",
+    "not_found_message": "このページは存在しません。",
+    "heading": "エラー {status}",
+    "message": "問題が発生しました。",
+    "back_home": "ホームに戻る"
+  },
+  "privacy": {
+    "heading": "プライバシーポリシー",
+    "english_only": "このポリシーは英語版のみです。"
+  }
+}

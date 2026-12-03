@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "บันทึกการดวล MGE ของ Team Fortress 2"
+  },
+  "nav": {
+    "use_dark_mode": "ใช้โหมดมืด",
+    "use_light_mode": "ใช้โหมดสว่าง"
+  },
+  "footer": {
+    "credits": "หน้าบันทึกดัดแปลงมาจาก {mge_tf} วิเคราะห์บันทึกด้วย {parser}",
+    "source_code": "ซอร์สโค้ด (AGPL-3.0)",
+    "language": "ภาษา",
+    "privacy": "ความเป็นส่วนตัว"
+  },
+  "common": {
+    "aborted": "ยกเลิก",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป"
+  },
+  "home": {
+    "title": "บันทึกการแข่งขัน",
+    "subtitle": "บันทึกการดวล MGE ล่าสุด",
+    "col_match": "การแข่งขัน",
+    "col_map": "แผนที่",
+    "col_format": "รูปแบบ",
+    "col_date": "วันที่",
+    "showing": "แสดง {start} ถึง {end} จาก {total} บันทึก",
+    "logs_for": "แสดงบันทึกของ {player}",
+    "clear_filter": "ล้างตัวกรอง",
+    "empty": "ยังไม่มีการอัปโหลดบันทึกการแข่งขัน",
+    "aborted_match": "การแข่งขันที่ถูกยกเลิก",
+    "match_number": "การแข่งขัน #{id}"
+  },
+  "log": {
+    "match_log": "บันทึกการแข่งขัน",
+    "defeated": "{winners} ชนะ {losers}",
+    "aborted_no_winner": "การแข่งขันถูกยกเลิก ไม่มีการบันทึกผู้ชนะ",
+    "match_aborted": "การแข่งขันถูกยกเลิก",
+    "no_result": "ไม่มีการบันทึกผลสุดท้าย",
+    "damage": "ดาเมจ",
+    "accuracy": "ความแม่นยำ",
+    "kills": "คิล",
+    "winner": "ผู้ชนะ",
+    "weapons": "อาวุธ",
+    "col_weapon": "อาวุธ",
+    "col_kills_short": "คิล",
+    "col_damage_short": "ดาเมจ",
+    "col_accuracy_short": "แม่นยำ",
+    "match_flow": "ลำดับเหตุการณ์",
+    "duration": "{minutes} นาที {seconds} วินาที",
+    "download_raw": "ดาวน์โหลดบันทึกดิบ",
+    "kill_events": "รายการคิล",
+    "kill_events_count": "{count} คิล",
+    "detailed_log": "บันทึกโดยละเอียด",
+    "col_time": "เวลา",
+    "col_killer": "ผู้ฆ่า",
+    "col_victim": "ผู้ถูกฆ่า",
+    "col_flags": "ประเภท",
+    "headshot": "เฮดช็อต",
+    "airshot": "แอร์ช็อต",
+    "finished_off": "ปิดฉาก",
+    "chat_log": "บันทึกแชท",
+    "team_chat": "ทีม"
+  },
+  "error": {
+    "not_found_heading": "404 ไม่พบหน้า",
+    "not_found_message": "หน้านี้ไม่มีอยู่",
+    "heading": "ข้อผิดพลาด {status}",
+    "message": "เกิดข้อผิดพลาดบางอย่าง",
+    "back_home": "กลับหน้าหลัก"
+  },
+  "privacy": {
+    "heading": "นโยบายความเป็นส่วนตัว",
+    "english_only": "นโยบายนี้มีให้บริการเป็นภาษาอังกฤษเท่านั้น"
+  }
+}

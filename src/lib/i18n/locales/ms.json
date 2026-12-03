@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Log duel MGE Team Fortress 2."
+  },
+  "nav": {
+    "use_dark_mode": "Gunakan mod gelap",
+    "use_light_mode": "Gunakan mod cerah"
+  },
+  "footer": {
+    "credits": "Halaman log diadaptasi daripada {mge_tf}. Log dihuraikan dengan {parser}.",
+    "source_code": "Kod sumber (AGPL-3.0)",
+    "language": "Bahasa",
+    "privacy": "Privasi"
+  },
+  "common": {
+    "aborted": "Dibatalkan",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya"
+  },
+  "home": {
+    "title": "Log Perlawanan",
+    "subtitle": "Log duel MGE terkini.",
+    "col_match": "Perlawanan",
+    "col_map": "Peta",
+    "col_format": "Format",
+    "col_date": "Tarikh",
+    "showing": "Menunjukkan {start} hingga {end} daripada {total} log",
+    "logs_for": "Menunjukkan log untuk {player}",
+    "clear_filter": "Kosongkan penapis",
+    "empty": "Belum ada log perlawanan yang dimuat naik.",
+    "aborted_match": "Perlawanan dibatalkan",
+    "match_number": "Perlawanan #{id}"
+  },
+  "log": {
+    "match_log": "Log Perlawanan",
+    "defeated": "{winners} menewaskan {losers}",
+    "aborted_no_winner": "Perlawanan dibatalkan. Tiada pemenang direkodkan.",
+    "match_aborted": "Perlawanan Dibatalkan",
+    "no_result": "Tiada keputusan akhir direkodkan.",
+    "damage": "Kerosakan",
+    "accuracy": "Ketepatan",
+    "kills": "Bunuhan",
+    "winner": "Pemenang",
+    "weapons": "Senjata",
+    "col_weapon": "Senjata",
+    "col_kills_short": "Bunuhan",
+    "col_damage_short": "Kerosakan",
+    "col_accuracy_short": "Ketepatan",
+    "match_flow": "Aliran Perlawanan",
+    "duration": "{minutes} min {seconds} saat",
+    "download_raw": "Muat Turun Log Mentah",
+    "kill_events": "Bunuhan",
+    "kill_events_count": "{count} bunuhan",
+    "detailed_log": "Log terperinci",
+    "col_time": "Masa",
+    "col_killer": "Pembunuh",
+    "col_victim": "Mangsa",
+    "col_flags": "Tanda",
+    "headshot": "Tembakan kepala",
+    "airshot": "Tembakan udara",
+    "finished_off": "Dihabisi",
+    "chat_log": "Log Sembang",
+    "team_chat": "PASUKAN"
+  },
+  "error": {
+    "not_found_heading": "404 Tidak Dijumpai",
+    "not_found_message": "Halaman ini tidak wujud.",
+    "heading": "Ralat {status}",
+    "message": "Sesuatu tidak kena.",
+    "back_home": "Kembali ke laman utama"
+  },
+  "privacy": {
+    "heading": "Dasar Privasi",
+    "english_only": "Dasar ini hanya tersedia dalam bahasa Inggeris."
+  }
+}

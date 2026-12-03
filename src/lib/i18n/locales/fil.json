@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "description": "Mga log ng MGE duel sa Team Fortress 2."
+  },
+  "nav": {
+    "use_dark_mode": "Gamitin ang madilim na mode",
+    "use_light_mode": "Gamitin ang maliwanag na mode"
+  },
+  "footer": {
+    "credits": "Hinango ang mga pahina ng log mula sa {mge_tf}. Pina-parse ang mga log gamit ang {parser}.",
+    "source_code": "Source code (AGPL-3.0)",
+    "language": "Wika",
+    "privacy": "Privacy"
+  },
+  "common": {
+    "aborted": "Na-abort",
+    "previous": "Nakaraan",
+    "next": "Susunod"
+  },
+  "home": {
+    "title": "Mga Log ng Laban",
+    "subtitle": "Mga kamakailang log ng MGE duel.",
+    "col_match": "Laban",
+    "col_map": "Mapa",
+    "col_format": "Format",
+    "col_date": "Petsa",
+    "showing": "Ipinapakita ang {start} hanggang {end} sa {total} na log",
+    "logs_for": "Ipinapakita ang mga log ni {player}",
+    "clear_filter": "Alisin ang filter",
+    "empty": "Wala pang na-upload na log ng laban.",
+    "aborted_match": "Na-abort na laban",
+    "match_number": "Laban #{id}"
+  },
+  "log": {
+    "match_log": "Log ng Laban",
+    "defeated": "Tinalo ng {winners} ang {losers}",
+    "aborted_no_winner": "Na-abort ang laban. Walang naitalang nanalo.",
+    "match_aborted": "Na-abort ang Laban",
+    "no_result": "Walang naitalang huling resulta.",
+    "damage": "Damage",
+    "accuracy": "Accuracy",
+    "kills": "Kills",
+    "winner": "Nanalo",
+    "weapons": "Mga Armas",
+    "col_weapon": "Armas",
+    "col_kills_short": "K",
+    "col_damage_short": "DA",
+    "col_accuracy_short": "Acc",
+    "match_flow": "Daloy ng Laban",
+    "duration": "{minutes}m {seconds}s",
+    "download_raw": "I-download ang Raw Log",
+    "kill_events": "Mga Kill",
+    "kill_events_count": "{count} kill",
+    "detailed_log": "Detalyadong log",
+    "col_time": "Oras",
+    "col_killer": "Pumatay",
+    "col_victim": "Biktima",
+    "col_flags": "Flags",
+    "headshot": "Headshot",
+    "airshot": "Airshot",
+    "finished_off": "Tinapos",
+    "chat_log": "Log ng Chat",
+    "team_chat": "TEAM"
+  },
+  "error": {
+    "not_found_heading": "404 Hindi Nahanap",
+    "not_found_message": "Hindi umiiral ang pahinang ito.",
+    "heading": "Error {status}",
+    "message": "May nangyaring mali.",
+    "back_home": "Bumalik sa home"
+  },
+  "privacy": {
+    "heading": "Patakaran sa Privacy",
+    "english_only": "Available lamang sa Ingles ang patakarang ito."
+  }
+}
