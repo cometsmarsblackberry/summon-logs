@@ -138,19 +138,32 @@ bun test
 bun run check          # svelte-check and TypeScript
 ```
 
+[GitHub Actions](.github/workflows/ci.yml) runs the checks and tests on pull
+requests and pushes to `main`, builds the Docker image, and verifies that the
+running container passes its `/health` check. You can also run it manually
+from the Actions tab.
+
 To try the page with real-looking data, post logs from the parser's
 [`docs/example-logs`](https://github.com/mgetf/mge-logs-parser/tree/master/docs/example-logs)
 to the upload endpoint.
 
 ## Deployment
 
+After a successful push or manual workflow run on `main`, GitHub Actions
+publishes the tested image to GitHub Container Registry. Use `latest` for
+the most recent build or `sha-<full commit SHA>` to select a specific commit.
+Pull requests only run checks.
+
 ```bash
-docker build -t summon-logs .
+docker pull ghcr.io/cometsmarsblackberry/summon-logs:latest
 docker run -d -p 3000:3000 -v summon-logs-data:/data \
   -e PUBLIC_URL=https://logs.example.com \
   -e UPLOAD_KEYS="servers:$(openssl rand -hex 32)" \
-  summon-logs
+  ghcr.io/cometsmarsblackberry/summon-logs:latest
 ```
+
+To build locally, run `docker build -t summon-logs .` and use `summon-logs`
+as the image in the run command.
 
 The database is a single SQLite file in `/data`; back up that volume.
 
