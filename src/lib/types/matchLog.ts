@@ -1,5 +1,6 @@
-// Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/types/matchLog.ts at commit a2561bf,
-// unchanged apart from this notice. Copyright (C) 2026 mge.tf contributors.
+// Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/types/matchLog.ts at commit a2561bf.
+// Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-12-04: adds
+// PlayerRecord.classes and ClassChangeEvent.
 // Licensed under AGPL-3.0-or-later; see LICENSE.
 export type Gamemode = 'mge' | 'bball' | 'koth' | 'ammomod' | 'midair' | 'endif' | 'ultiduo';
 export type LogFormat = '1v1' | '2v2';
@@ -32,6 +33,9 @@ export interface PlayerRecord {
   name: string;
   team: Team;
   startClass: string;
+  // Every class the player used, in the order they first used it. Missing from
+  // logs stored before 2026-12-04.
+  classes?: string[];
   won: boolean;
   score: number;
   elo: EloRecord | null;
@@ -73,7 +77,17 @@ export interface MedicStats {
   medigun: string | null;
 }
 
-export type MatchEvent = KillEvent | DamageEvent | AirshotEvent;
+export type MatchEvent = KillEvent | DamageEvent | AirshotEvent | ClassChangeEvent;
+
+// A class change during the duel. pointToOpponent: MGEMod gave the player's
+// opponents a point for changing class during a fight.
+export interface ClassChangeEvent {
+  type: 'class_change';
+  timestamp: string;
+  steamId: string;
+  class: string;
+  pointToOpponent: boolean;
+}
 
 export interface KillEvent {
   type: 'kill';

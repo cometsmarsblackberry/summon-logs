@@ -1,6 +1,7 @@
 node_modules/
 /build/
 /.svelte-kit/
+/.playwright-mcp/
 /data/
 # The operator's own privacy policy; see PRIVACY_DIR in the README.
 /privacy/

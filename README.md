@@ -211,6 +211,8 @@ loaded from [Bunny Fonts](https://fonts.bunny.net).
 - `src/lib/server/parsers/mge/` and `tests/fixtures/mge/` are from
   [mge-logs-parser](https://github.com/mgetf/mge-logs-parser), Copyright (c)
   2026 mgetf, under the MIT License ([`licenses/mge-logs-parser.txt`](licenses/mge-logs-parser.txt)).
+  The parser is changed to also read class changes during a duel; its files say
+  what changed.
 - The class icons in `src/lib/assets/icons/tf/` come from website-next. Team
   Fortress 2 and its artwork belong to Valve.
 

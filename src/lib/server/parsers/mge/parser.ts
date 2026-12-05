@@ -1,5 +1,7 @@
 // From mge-logs-parser (https://github.com/mgetf/mge-logs-parser), src/parser.ts at
-// commit 6f48e35, unchanged apart from this notice.
+// commit 6f48e35. Modified for summon-logs on 2026-12-04: only the first
+// "changed role to" line of each player sets their starting class, later ones
+// become ClassChangeEvents, and every player gets the list of classes they used.
 // Copyright (c) 2026 mgetf. MIT License; see licenses/mge-logs-parser.txt.
 import type {
   ParsedMatch,
@@ -9,6 +11,7 @@ import type {
   KillEvent,
   DamageEvent,
   ChatMessage,
+  ClassChangeEvent,
   WeaponStats,
   Gamemode,
   Team,
@@ -96,6 +99,10 @@ function zeroStats(): PlayerStats {
   };
 }
 
+function addClass(rec: PlayerRecord, cls: string): void {
+  if (cls !== "unknown" && !rec.classes.includes(cls)) rec.classes.push(cls);
+}
+
 function oppositeTeam(team: Team): Team {
   return team === "Red" ? "Blue" : "Red";
 }
@@ -119,7 +126,13 @@ export function parse(logText: string): ParsedMatch {
 
   const playerMap = new Map<string, PlayerRecord>();
   const currentClass = new Map<string, string>();
-  const events: (KillEvent | DamageEvent)[] = [];
+  // Class in each player's last "changed role to" line.
+  const roleClass = new Map<string, string>();
+  const events: (KillEvent | DamageEvent | ClassChangeEvent)[] = [];
+  let redScore = 0;
+  let bluScore = 0;
+  // The class change on the line just before the current one, if any.
+  let pendingClassChange: ClassChangeEvent | null = null;
   const chat: ChatMessage[] = [];
 
   function ensurePlayer(p: LogPlayer, startClass = "unknown"): PlayerRecord {
@@ -130,6 +143,7 @@ export function parse(logText: string): ParsedMatch {
         name: p.name,
         team: p.team,
         startClass,
+        classes: startClass === "unknown" ? [] : [startClass],
         won: false,
         score: 0,
         elo: null,
@@ -148,6 +162,7 @@ export function parse(logText: string): ParsedMatch {
         name: steamId,
         team,
         startClass: currentClass.get(steamId) ?? "unknown",
+        classes: [],
         won: false,
         score: 0,
         elo: null,
@@ -168,6 +183,8 @@ export function parse(logText: string): ParsedMatch {
     const ts = makeTs(mm, dd, yyyy, hh, min, ss);
     if (!startedAt) startedAt = ts;
     lastTs = ts;
+    const previousClassChange = pendingClassChange;
+    pendingClassChange = null;
 
     if (msg.includes('"meta_data"') && !matchId) {
       const kv = extractKVs(msg);
@@ -238,6 +255,29 @@ export function parse(logText: string): ParsedMatch {
       continue;
     }
 
+    if (msg.includes('"mge_score_change"')) {
+      const kv = extractKVs(msg);
+      const red = parseInt(kv["red_score"] ?? "", 10);
+      const blu = parseInt(kv["blu_score"] ?? "", 10);
+      if (!Number.isNaN(red) && !Number.isNaN(blu)) {
+        // MGEMod changes the class and then gives the opponents their point, and
+        // mge_logs writes the two lines together, so a point for the other team
+        // right after a class change is the point for that change.
+        const team = previousClassChange
+          ? playerMap.get(previousClassChange.steamId)?.team
+          : undefined;
+        if (
+          previousClassChange &&
+          ((team === "Red" && blu > bluScore) || (team === "Blue" && red > redScore))
+        ) {
+          previousClassChange.pointToOpponent = true;
+        }
+        redScore = red;
+        bluScore = blu;
+      }
+      continue;
+    }
+
     if (msg.includes('"mge_match_aborted"')) {
       aborted = true;
       endedAt = ts;
@@ -257,10 +297,28 @@ export function parse(logText: string): ParsedMatch {
 
     const roleM = /^ changed role to "([^"]+)"/.exec(rest);
     if (roleM) {
-      const rec = ensurePlayer(actor, roleM[1]!);
+      const cls = roleM[1]!;
+      const rec = ensurePlayer(actor, cls);
       rec.name = actor.name;
       rec.team = actor.team;
-      rec.startClass = roleM[1]!;
+      const previous = roleClass.get(actor.steamId);
+      if (previous === undefined) {
+        // mge_logs starts each log with every player's class at the start.
+        rec.startClass = cls;
+        addClass(rec, cls);
+      } else if (previous !== cls) {
+        const change: ClassChangeEvent = {
+          type: "class_change",
+          timestamp: ts,
+          steamId: actor.steamId,
+          class: cls,
+          pointToOpponent: false,
+        };
+        events.push(change);
+        addClass(rec, cls);
+        pendingClassChange = change;
+      }
+      roleClass.set(actor.steamId, cls);
       continue;
     }
 
@@ -353,6 +411,8 @@ export function parse(logText: string): ParsedMatch {
     const spawnM = /^ spawned as "([^"]+)"/.exec(rest);
     if (spawnM) {
       currentClass.set(actor.steamId, spawnM[1]!);
+      const rec = playerMap.get(actor.steamId);
+      if (rec) addClass(rec, spawnM[1]!);
       continue;
     }
 

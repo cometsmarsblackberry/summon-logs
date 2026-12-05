@@ -1,5 +1,6 @@
-// Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/utils/classIcons.ts at commit a2561bf,
-// unchanged apart from this notice. Copyright (C) 2026 mge.tf contributors.
+// Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/utils/classIcons.ts at commit a2561bf.
+// Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-12-04: also
+// accepts "heavyweapons", the name game logs use for the Heavy.
 // Licensed under AGPL-3.0-or-later; see LICENSE.
 import scout from '#lib/assets/icons/tf/scout.png';
 import soldier from '#lib/assets/icons/tf/soldier.png';
@@ -17,6 +18,7 @@ const CLASS_ICONS: Record<string, string> = {
   pyro,
   demoman,
   heavy,
+  heavyweapons: heavy,
   engineer,
   medic,
   sniper,

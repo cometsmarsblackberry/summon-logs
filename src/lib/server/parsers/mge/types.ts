@@ -1,5 +1,6 @@
 // From mge-logs-parser (https://github.com/mgetf/mge-logs-parser), src/types.ts at
-// commit 6f48e35, unchanged apart from this notice.
+// commit 6f48e35. Modified for summon-logs on 2026-12-04: adds PlayerRecord.classes
+// and ClassChangeEvent.
 // Copyright (c) 2026 mgetf. MIT License; see licenses/mge-logs-parser.txt.
 export type Gamemode = 'mge' | 'bball' | 'koth' | 'ammomod' | 'midair' | 'endif' | 'ultiduo';
 export type Format = '1v1' | '2v2';
@@ -32,6 +33,8 @@ export interface PlayerRecord {
   name: string;
   team: Team;
   startClass: string;
+  // Every class the player used, in the order they first used it.
+  classes: string[];
   won: boolean;
   score: number;
   elo: EloRecord | null;
@@ -73,7 +76,7 @@ export interface MedicStats {
   medigun: string | null;
 }
 
-export type MatchEvent = KillEvent | DamageEvent | AirshotEvent;
+export type MatchEvent = KillEvent | DamageEvent | AirshotEvent | ClassChangeEvent;
 
 export interface KillEvent {
   type: 'kill';
@@ -95,6 +98,17 @@ export interface DamageEvent {
   weapon: string;
   headshot: boolean;
   airshot: boolean;
+}
+
+// A class change during the duel, from the "changed role to" lines that mge_logs
+// writes after the ones for the starting classes.
+export interface ClassChangeEvent {
+  type: 'class_change';
+  timestamp: string;
+  steamId: string;
+  class: string;
+  // MGEMod gave the player's opponents a point for changing class during a fight.
+  pointToOpponent: boolean;
 }
 
 export interface AirshotEvent {

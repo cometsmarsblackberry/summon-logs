@@ -15,7 +15,7 @@ export class ParseError extends Error {
   }
 }
 
-export const MGE_PARSER: ParserInfo = { name: 'mge-logs-parser', version: '6f48e35' };
+export const MGE_PARSER: ParserInfo = { name: 'mge-logs-parser', version: '6f48e35-summon1' };
 
 /** Parses an mge_logs match log, with the same input checks as mge-logs-parser's HTTP service. */
 export function parseMgeLog(logText: string): ParsedMatch {

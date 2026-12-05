@@ -9,6 +9,8 @@ Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-11-27:
   the page, and the score sits on its own row above the names.
 Modified on 2026-12-01: text, numbers and durations are shown in the reader's
 language.
+Modified on 2026-12-04: every class a player used is shown, and class changes
+during the duel are listed with the points they gave away.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -20,7 +22,12 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   import { formatWeaponName } from '#lib/utils/weaponNames.js';
   import { classIcon } from '#lib/utils/classIcons.js';
   import { cleanArenaName } from '#lib/utils/arenaNames.js';
-  import type { ParsedMatch, KillEvent, PlayerRecord } from '#lib/types/matchLog.js';
+  import type {
+    ParsedMatch,
+    KillEvent,
+    ClassChangeEvent,
+    PlayerRecord,
+  } from '#lib/types/matchLog.js';
   import { getI18n } from '#lib/i18n/context.js';
 
   interface PageLog {
@@ -58,6 +65,9 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
   const killEvents = $derived(
     log.parsedData.events.filter((e): e is KillEvent => e.type === 'kill'),
+  );
+  const classChanges = $derived(
+    log.parsedData.events.filter((e): e is ClassChangeEvent => e.type === 'class_change'),
   );
   const killEventsTotalPages = $derived(Math.ceil(killEvents.length / KILLS_PER_PAGE));
   const pagedKillEvents = $derived(
@@ -187,6 +197,19 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     return players.find((p) => p.steamId === steamId)?.team ?? null;
   }
 
+  function opponentNames(steamId: string): string {
+    const team = getPlayerTeam(steamId);
+    return players
+      .filter((p) => p.team !== team)
+      .map((p) => p.name)
+      .join(' & ');
+  }
+
+  // Logs stored before class lists were recorded have only the starting class.
+  function playerClasses(player: PlayerRecord): string[] {
+    return player.classes?.length ? player.classes : [player.startClass];
+  }
+
   function formatAccuracy(acc: number | null): string {
     if (acc === null) return '—';
     return i18n.percent(acc);
@@ -261,6 +284,15 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   <meta name="twitter:title" content={pageTitle} />
 </svelte:head>
 
+{#snippet classIcons(player: PlayerRecord, iconClass: string)}
+  {#each playerClasses(player) as cls (cls)}
+    {@const icon = classIcon(cls)}
+    {#if icon}
+      <img src={icon} alt={cls} title={cls} class="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 shrink-0 {iconClass}" />
+    {/if}
+  {/each}
+{/snippet}
+
 <div class="max-w-4xl mx-auto px-4 py-8 space-y-8">
   <!-- Match result hero — the headline of the page -->
   <Card padding="lg">
@@ -286,17 +318,9 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
           <div class="space-y-3 text-right min-w-0">
             <div class="space-y-1">
               {#each leftPlayers as player (player.steamId)}
-                {@const icon = classIcon(player.startClass)}
                 {@const link = playerLink(player.steamId)}
                 <div class="flex items-center gap-2 sm:gap-3 justify-end">
-                  {#if icon}
-                    <img
-                      src={icon}
-                      alt={player.startClass}
-                      title={player.startClass}
-                      class="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 shrink-0"
-                    />
-                  {/if}
+                  {@render classIcons(player, '')}
                   {#if link}
                     <a
                       href={link}
@@ -358,7 +382,6 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
           <div class="space-y-3 text-left min-w-0">
             <div class="space-y-1">
               {#each rightPlayers as player (player.steamId)}
-                {@const icon = classIcon(player.startClass)}
                 {@const link = playerLink(player.steamId)}
                 <div class="flex items-center gap-2 sm:gap-3 justify-start">
                   {#if link}
@@ -383,14 +406,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
                       {player.name}
                     </span>
                   {/if}
-                  {#if icon}
-                    <img
-                      src={icon}
-                      alt={player.startClass}
-                      title={player.startClass}
-                      class="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 shrink-0 opacity-80"
-                    />
-                  {/if}
+                  {@render classIcons(player, 'opacity-80')}
                 </div>
               {/each}
             </div>
@@ -511,7 +527,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
                   >
                 {/if}
                 <span class="text-[10px] uppercase tracking-wider text-text-muted"
-                  >{player.startClass}</span
+                  >{playerClasses(player).join(' / ')}</span
                 >
               </div>
             {/if}
@@ -621,6 +637,35 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
             <span>0:00</span>
             <span>{formatDuration(log.durationSec)}</span>
           </div>
+        </div>
+      {/if}
+
+      <!-- Class changes during the duel; MGEMod gives the opponent a point for one during a fight -->
+      {#if classChanges.length > 0}
+        <div class="space-y-2">
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-muted">
+            {i18n.t('log.class_changes')}
+          </div>
+          <ul class="space-y-1 text-sm">
+            {#each classChanges as change, i (i)}
+              {@const icon = classIcon(change.class)}
+              <li class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-text-muted text-xs">{formatTimestamp(change.timestamp)}</span>
+                <span class="text-text-label font-medium">{getPlayerName(change.steamId)}</span>
+                <span class="text-text-muted" aria-hidden="true">→</span>
+                {#if icon}
+                  <img src={icon} alt={change.class} title={change.class} class="w-5 h-5 shrink-0" />
+                {:else}
+                  <span class="text-text-body">{change.class}</span>
+                {/if}
+                {#if change.pointToOpponent}
+                  <Badge tooltip={i18n.t('log.class_change_point_hint')}
+                    >{i18n.t('log.class_change_point', { name: opponentNames(change.steamId) })}</Badge
+                  >
+                {/if}
+              </li>
+            {/each}
+          </ul>
         </div>
       {/if}
 
