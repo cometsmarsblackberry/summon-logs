@@ -12,7 +12,9 @@ language.
 Modified on 2026-12-04: every class a player used is shown, and class changes
 during the duel are listed with the points they gave away.
 Modified on 2026-12-05: Match Flow tooltips and class changes show elapsed
-match time, and class changes show the previous class when known.
+match time, and class changes show the previous class when known; the dash
+between the scores and between the compared stats stays centered when the two
+values differ in width.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -385,9 +387,11 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
             >
               {@render matchLabels()}
             </div>
-            <div class="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
+            <!-- Equal side columns keep the dash on the center line the names split on,
+                 even when the scores have different digit counts. -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 md:gap-6">
               <span
-                class="text-6xl sm:text-7xl md:text-9xl font-black text-text-heading tabular-nums leading-none tracking-tighter"
+                class="justify-self-end text-6xl sm:text-7xl md:text-9xl font-black text-text-heading tabular-nums leading-none tracking-tighter"
                 style={teamShadow(leftTeam, 'score', 'bold')}
               >
                 {leftScore}
@@ -397,7 +401,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
                 aria-hidden="true">—</span
               >
               <span
-                class="text-6xl sm:text-7xl md:text-9xl font-black tabular-nums leading-none tracking-tighter {log.aborted
+                class="justify-self-start text-6xl sm:text-7xl md:text-9xl font-black tabular-nums leading-none tracking-tighter {log.aborted
                   ? 'text-text-heading'
                   : 'text-text-label'}"
                 style={teamShadow(rightTeam, 'score', log.aborted ? 'bold' : 'muted')}
@@ -473,15 +477,15 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
           >
             {label}
           </div>
-          <div class="flex items-baseline justify-center gap-3 sm:gap-4">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-baseline gap-3 sm:gap-4">
             <span
-              class="font-bold text-text-heading tabular-nums text-base md:text-lg whitespace-nowrap"
+              class="justify-self-end font-bold text-text-heading tabular-nums text-base md:text-lg whitespace-nowrap"
             >
               {winnerDisplay}
             </span>
             <span class="text-text-muted text-sm select-none" aria-hidden="true">—</span>
             <span
-              class="font-bold text-text-label tabular-nums text-base md:text-lg whitespace-nowrap"
+              class="justify-self-start font-bold text-text-label tabular-nums text-base md:text-lg whitespace-nowrap"
             >
               {loserDisplay}
             </span>
