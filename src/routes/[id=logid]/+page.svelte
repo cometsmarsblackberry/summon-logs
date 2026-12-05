@@ -11,8 +11,8 @@ Modified on 2026-12-01: text, numbers and durations are shown in the reader's
 language.
 Modified on 2026-12-04: every class a player used is shown, and class changes
 during the duel are listed with the points they gave away.
-Modified on 2026-12-05: Match Flow tooltips show elapsed match time, and class
-changes show the previous class when known.
+Modified on 2026-12-05: Match Flow tooltips and class changes show elapsed
+match time, and class changes show the previous class when known.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -283,14 +283,19 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
   const matchStartedAtMs = $derived(Date.parse(log.startedAt ?? log.parsedData.meta.startedAt));
 
-  function matchFlowTooltip(segment: FlowSegment): string {
-    const elapsedSeconds = Math.floor((Date.parse(segment.timestamp) - matchStartedAtMs) / 1000);
-    const kill = `${segment.attacker} → ${segment.victim} (${weaponName(segment.weapon)})`;
-    if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) return kill;
+  function formatElapsedMatchTime(timestamp: string): string | null {
+    const elapsedSeconds = Math.floor((Date.parse(timestamp) - matchStartedAtMs) / 1000);
+    if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) return null;
 
     const minutes = i18n.number(Math.floor(elapsedSeconds / 60), { useGrouping: false });
     const seconds = i18n.number(elapsedSeconds % 60, { minimumIntegerDigits: 2 });
-    return `${minutes}:${seconds} — ${kill}`;
+    return `${minutes}:${seconds}`;
+  }
+
+  function matchFlowTooltip(segment: FlowSegment): string {
+    const elapsed = formatElapsedMatchTime(segment.timestamp);
+    const kill = `${segment.attacker} → ${segment.victim} (${weaponName(segment.weapon)})`;
+    return elapsed === null ? kill : `${elapsed} — ${kill}`;
   }
 
   const killColumns: Column[] = $derived([
@@ -679,7 +684,9 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
           <ul class="space-y-1 text-sm">
             {#each classChanges as { change, previousClass }, i (i)}
               <li class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-text-muted text-xs">{formatTimestamp(change.timestamp)}</span>
+                <span class="font-mono text-text-muted text-xs">
+                  {formatElapsedMatchTime(change.timestamp) ?? '—'}
+                </span>
                 <span class="text-text-label font-medium">{getPlayerName(change.steamId)}</span>
                 <span class="inline-flex items-center gap-2">
                   {#if previousClass && previousClass !== 'unknown'}
