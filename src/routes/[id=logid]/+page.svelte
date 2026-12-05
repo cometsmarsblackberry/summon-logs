@@ -11,10 +11,10 @@ Modified on 2026-12-01: text, numbers and durations are shown in the reader's
 language.
 Modified on 2026-12-04: every class a player used is shown, and class changes
 during the duel are listed with the points they gave away.
+Modified on 2026-12-05: Match Flow tooltips show elapsed match time.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
-  import { onMount } from 'svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
@@ -30,7 +30,6 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     PlayerRecord,
   } from '#lib/types/matchLog.js';
   import { getI18n } from '#lib/i18n/context.js';
-  import { intlLocale } from '#lib/i18n/index.js';
 
   interface PageLog {
     id: number;
@@ -271,27 +270,16 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     })),
   );
 
-  let useLocalTime = $state(false);
-  const localTimeFormatter = $derived(
-    new Intl.DateTimeFormat(intlLocale(i18n.locale), {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23',
-    }),
-  );
-
-  onMount(() => {
-    useLocalTime = true;
-  });
+  const matchStartedAtMs = $derived(Date.parse(log.startedAt ?? log.parsedData.meta.startedAt));
 
   function matchFlowTooltip(segment: FlowSegment): string {
-    const utcTime = `${formatTimestamp(segment.timestamp)} UTC`;
+    const elapsedSeconds = Math.floor((Date.parse(segment.timestamp) - matchStartedAtMs) / 1000);
     const kill = `${segment.attacker} → ${segment.victim} (${weaponName(segment.weapon)})`;
-    if (!useLocalTime) return `${utcTime} — ${kill}`;
+    if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) return kill;
 
-    const localTime = localTimeFormatter.format(new Date(segment.timestamp));
-    return `${localTime} — ${kill}\n${utcTime}`;
+    const minutes = i18n.number(Math.floor(elapsedSeconds / 60), { useGrouping: false });
+    const seconds = i18n.number(elapsedSeconds % 60, { minimumIntegerDigits: 2 });
+    return `${minutes}:${seconds} — ${kill}`;
   }
 
   const killColumns: Column[] = $derived([
