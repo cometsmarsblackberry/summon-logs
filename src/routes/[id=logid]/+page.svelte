@@ -11,7 +11,8 @@ Modified on 2026-12-01: text, numbers and durations are shown in the reader's
 language.
 Modified on 2026-12-04: every class a player used is shown, and class changes
 during the duel are listed with the points they gave away.
-Modified on 2026-12-05: Match Flow tooltips show elapsed match time.
+Modified on 2026-12-05: Match Flow tooltips show elapsed match time, and class
+changes show the previous class when known.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -67,9 +68,19 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   const killEvents = $derived(
     log.parsedData.events.filter((e): e is KillEvent => e.type === 'kill'),
   );
-  const classChanges = $derived(
-    log.parsedData.events.filter((e): e is ClassChangeEvent => e.type === 'class_change'),
-  );
+  const classChanges = $derived.by(() => {
+    const classByPlayer = new Map(players.map(({ steamId, startClass }) => [steamId, startClass]));
+    const changes = log.parsedData.events.filter(
+      (event): event is ClassChangeEvent => event.type === 'class_change',
+    );
+
+    // Stored events have the new class. Replay them in log order to recover the previous one.
+    return changes.map((change) => {
+      const previousClass = classByPlayer.get(change.steamId);
+      classByPlayer.set(change.steamId, change.class);
+      return { change, previousClass };
+    });
+  });
   const killEventsTotalPages = $derived(Math.ceil(killEvents.length / KILLS_PER_PAGE));
   const pagedKillEvents = $derived(
     killEvents.slice((killEventsPage - 1) * KILLS_PER_PAGE, killEventsPage * KILLS_PER_PAGE),
@@ -653,22 +664,30 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
       <!-- Class changes during the duel; MGEMod gives the opponent a point for one during a fight -->
       {#if classChanges.length > 0}
+        {#snippet classMarker(cls: string)}
+          {@const icon = classIcon(cls)}
+          {#if icon}
+            <img src={icon} alt={cls} title={cls} class="w-5 h-5 shrink-0" />
+          {:else}
+            <span class="text-text-body">{cls}</span>
+          {/if}
+        {/snippet}
         <div class="space-y-2">
           <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-muted">
             {i18n.t('log.class_changes')}
           </div>
           <ul class="space-y-1 text-sm">
-            {#each classChanges as change, i (i)}
-              {@const icon = classIcon(change.class)}
+            {#each classChanges as { change, previousClass }, i (i)}
               <li class="flex items-center gap-2 flex-wrap">
                 <span class="font-mono text-text-muted text-xs">{formatTimestamp(change.timestamp)}</span>
                 <span class="text-text-label font-medium">{getPlayerName(change.steamId)}</span>
-                <span class="text-text-muted" aria-hidden="true">→</span>
-                {#if icon}
-                  <img src={icon} alt={change.class} title={change.class} class="w-5 h-5 shrink-0" />
-                {:else}
-                  <span class="text-text-body">{change.class}</span>
-                {/if}
+                <span class="inline-flex items-center gap-2">
+                  {#if previousClass && previousClass !== 'unknown'}
+                    {@render classMarker(previousClass)}
+                  {/if}
+                  <span class="text-text-muted" aria-hidden="true">→</span>
+                  {@render classMarker(change.class)}
+                </span>
                 {#if change.pointToOpponent}
                   <Badge tooltip={i18n.t('log.class_change_point_hint')}
                     >{i18n.t('log.class_change_point', { name: opponentNames(change.steamId) })}</Badge
