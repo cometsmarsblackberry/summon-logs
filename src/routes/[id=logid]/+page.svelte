@@ -14,6 +14,7 @@ during the duel are listed with the points they gave away.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
@@ -29,6 +30,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     PlayerRecord,
   } from '#lib/types/matchLog.js';
   import { getI18n } from '#lib/i18n/context.js';
+  import { intlLocale } from '#lib/i18n/index.js';
 
   interface PageLog {
     id: number;
@@ -268,6 +270,29 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
       weapon: k.weapon,
     })),
   );
+
+  let useLocalTime = $state(false);
+  const localTimeFormatter = $derived(
+    new Intl.DateTimeFormat(intlLocale(i18n.locale), {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }),
+  );
+
+  onMount(() => {
+    useLocalTime = true;
+  });
+
+  function matchFlowTooltip(segment: FlowSegment): string {
+    const utcTime = `${formatTimestamp(segment.timestamp)} UTC`;
+    const kill = `${segment.attacker} → ${segment.victim} (${weaponName(segment.weapon)})`;
+    if (!useLocalTime) return `${utcTime} — ${kill}`;
+
+    const localTime = localTimeFormatter.format(new Date(segment.timestamp));
+    return `${localTime} — ${kill}\n${utcTime}`;
+  }
 
   const killColumns: Column[] = $derived([
     { key: 'time', label: i18n.t('log.col_time'), width: '90px' },
@@ -627,9 +652,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
                   : seg.team === 'Blue'
                     ? 'bg-info-500'
                     : 'bg-surface-hover'}"
-                title="{formatTimestamp(
-                  seg.timestamp,
-                )} — {seg.attacker} → {seg.victim} ({weaponName(seg.weapon)})"
+                title={matchFlowTooltip(seg)}
               ></div>
             {/each}
           </div>
