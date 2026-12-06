@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
 import { getConfig } from '#lib/server/config.js';
-import { messagesFor } from '#lib/server/i18n.js';
+import { getStringOverrides, messagesFor } from '#lib/server/i18n.js';
 import { getPrivacyPages } from '#lib/server/privacy.js';
 
 // This load does not read the URL, so it is not run again on every client-side
@@ -18,6 +18,6 @@ export const load: LayoutServerLoad = ({ locals }) => {
     publicUrl,
     hasPrivacyPage: getPrivacyPages() !== null,
     locale: locals.locale,
-    messages: messagesFor(locals.locale),
+    messages: messagesFor(locals.locale, getStringOverrides()),
   };
 };

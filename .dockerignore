@@ -3,6 +3,7 @@ build
 .svelte-kit
 data
 privacy/
+strings/
 .env
 .env.*
 !.env.example

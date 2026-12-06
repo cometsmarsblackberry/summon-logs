@@ -89,6 +89,7 @@ reads them from `.env`; see [`.env.example`](.env.example).
 | `UPLOAD_KEYS`       | (none)                          | Comma-separated `name:key` pairs; keys need at least 32 characters    |
 | `DATABASE_PATH`     | `./data/logs.db`                | SQLite database file                                                  |
 | `PRIVACY_DIR`       | `./privacy`                     | Your privacy policy, shown at `/privacy`; see [Privacy](#privacy)     |
+| `STRINGS_DIR`       | `./strings`                     | Your own wording for some of the site's text; see [Changing the wording](#changing-the-wording) |
 | `UPLOAD_RATE_LIMIT` | `300`                           | Uploads per minute per key                                            |
 | `SITE_NAME`         | `Summon Logs`                   | Name in the header and page titles                                    |
 | `LOGO_URL`          | (none)                          | Image displayed beside the site name in the header                    |
@@ -125,6 +126,30 @@ file per language. Every file must have the same keys and `{placeholders}` as
 `en.json`; `bun test` checks this. Weapon names, class names, map names and
 player names are not translated. The upload API's error messages stay in
 English, because mge_logs shows them in game chat.
+
+### Changing the wording
+
+To word some of the text differently on your site without changing the
+repository, put files in `STRINGS_DIR`, one per language and named like the
+files in `src/lib/i18n/locales/`. Each holds only the strings to change, under
+the same keys. For example, to describe your Summon instance in the header
+link, `strings/en.json` could contain:
+
+```json
+{
+  "nav": {
+    "reserve_server": "Free TF2 servers"
+  }
+}
+```
+
+A language without a file keeps the site's own wording, so English text
+doesn't replace other languages' translations; add `fi.json`, `ja.json` and so
+on for those. A string must keep the original's `{placeholders}`, and a key
+the site doesn't have stops it from starting, so a typo can't go unnoticed.
+The files are read at startup; restart the site after changing them. In
+Docker, mount the directory at `/app/strings`, e.g.
+`-v ./strings:/app/strings:ro`.
 
 ## Development
 

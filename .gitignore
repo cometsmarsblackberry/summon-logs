@@ -5,6 +5,8 @@ node_modules/
 /data/
 # The operator's own privacy policy; see PRIVACY_DIR in the README.
 /privacy/
+# The operator's own wording; see STRINGS_DIR in the README.
+/strings/
 .env
 .env.*
 !.env.example

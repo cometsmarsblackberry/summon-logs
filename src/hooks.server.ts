@@ -1,6 +1,7 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { getConfig } from '#lib/server/config.js';
 import { getDb } from '#lib/server/db.js';
+import { getStringOverrides } from '#lib/server/i18n.js';
 import { getPrivacyPages } from '#lib/server/privacy.js';
 import { LOCALE_COOKIE, negotiateLocale } from '#lib/i18n/index.js';
 
@@ -8,6 +9,7 @@ import { LOCALE_COOKIE, negotiateLocale } from '#lib/i18n/index.js';
 getConfig();
 getDb();
 getPrivacyPages();
+getStringOverrides();
 
 export const handle: Handle = async ({ event, resolve }) => {
   const locale = negotiateLocale(

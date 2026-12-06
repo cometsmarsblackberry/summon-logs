@@ -12,6 +12,8 @@ export interface Config {
   databasePath: string;
   /** Directory with the operator's privacy policy, one HTML file per language. */
   privacyDir: string;
+  /** Directory with the operator's own wording for some strings, one JSON file per language. */
+  stringsDir: string;
   uploadKeys: UploadKey[];
   uploadsPerMinute: number;
   siteName: string;
@@ -82,6 +84,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     publicUrl,
     databasePath: env.DATABASE_PATH?.trim() || './data/logs.db',
     privacyDir: env.PRIVACY_DIR?.trim() || './privacy',
+    stringsDir: env.STRINGS_DIR?.trim() || './strings',
     uploadKeys: parseUploadKeys(env.UPLOAD_KEYS),
     uploadsPerMinute,
     siteName: env.SITE_NAME?.trim() || 'Summon Logs',

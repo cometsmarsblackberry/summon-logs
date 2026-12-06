@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   createI18n,
   dateTimeFormat,
@@ -8,7 +11,12 @@ import {
   SUPPORTED_LOCALES,
   LOCALE_NAMES,
 } from '../src/lib/i18n/index.ts';
-import { localeSources, localRedirectPath, messagesFor } from '../src/lib/server/i18n.ts';
+import {
+  loadStringOverrides,
+  localeSources,
+  localRedirectPath,
+  messagesFor,
+} from '../src/lib/server/i18n.ts';
 
 describe('negotiateLocale', () => {
   it('prefers the cookie', () => {
@@ -57,6 +65,86 @@ describe('locale files', () => {
   it('fills in missing strings with English', () => {
     expect(messagesFor('fi')['log.match_flow']).toBe('Ottelun kulku');
     expect(Object.keys(messagesFor('ja')).length).toBe(Object.keys(english).length);
+  });
+});
+
+describe('loadStringOverrides', () => {
+  let dir: string;
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'summon-logs-strings-'));
+  });
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('has no overrides without the directory or its files', () => {
+    expect(loadStringOverrides(join(dir, 'missing'))).toEqual({});
+    expect(loadStringOverrides(dir)).toEqual({});
+    writeFileSync(join(dir, 'README.txt'), 'notes');
+    expect(loadStringOverrides(dir)).toEqual({});
+    expect(loadStringOverrides(join(dir, 'README.txt'))).toEqual({});
+  });
+
+  it('reads one file per language as flat keys', () => {
+    writeFileSync(join(dir, 'en.json'), '{ "nav": { "reserve_server": "Free TF2 servers" } }');
+    writeFileSync(join(dir, 'fi.json'), '{ "nav": { "reserve_server": "Ilmaisia palvelimia" } }');
+    expect(loadStringOverrides(dir)).toEqual({
+      en: { 'nav.reserve_server': 'Free TF2 servers' },
+      fi: { 'nav.reserve_server': 'Ilmaisia palvelimia' },
+    });
+  });
+
+  it('rejects a file not named after a supported language', () => {
+    writeFileSync(join(dir, 'de.json'), '{}');
+    expect(() => loadStringOverrides(dir)).toThrow(/de\.json is not named after a supported language/);
+  });
+
+  it('rejects a file that is not an object of strings', () => {
+    writeFileSync(join(dir, 'en.json'), '{ "nav": ');
+    expect(() => loadStringOverrides(dir)).toThrow(/en\.json is not valid JSON/);
+    writeFileSync(join(dir, 'en.json'), '{ "nav": { "reserve_server": 1 } }');
+    expect(() => loadStringOverrides(dir)).toThrow(/en\.json must hold an object of strings/);
+    writeFileSync(join(dir, 'en.json'), '["Free TF2 servers"]');
+    expect(() => loadStringOverrides(dir)).toThrow(/en\.json must hold an object of strings/);
+  });
+
+  it("rejects strings the site doesn't have, and empty ones", () => {
+    writeFileSync(join(dir, 'en.json'), '{ "nav": { "reserve_servers": "Free TF2 servers" } }');
+    expect(() => loadStringOverrides(dir)).toThrow(/"nav\.reserve_servers", which is not one of/);
+    writeFileSync(join(dir, 'en.json'), '{ "nav": { "reserve_server": " " } }');
+    expect(() => loadStringOverrides(dir)).toThrow(/leaves "nav\.reserve_server" empty/);
+  });
+
+  it("requires the original's placeholders", () => {
+    writeFileSync(join(dir, 'en.json'), '{ "footer": { "credits": "Adapted from {mge_tf}." } }');
+    expect(() => loadStringOverrides(dir)).toThrow(/"footer\.credits" must have the placeholders/);
+    writeFileSync(join(dir, 'en.json'), '{ "nav": { "reserve_server": "Free {game} servers" } }');
+    expect(() => loadStringOverrides(dir)).toThrow(/placeholders of the original: none/);
+    writeFileSync(join(dir, 'en.json'), '{ "footer": { "credits": "{parser} and {mge_tf}" } }');
+    expect(loadStringOverrides(dir).en?.['footer.credits']).toBe('{parser} and {mge_tf}');
+  });
+});
+
+describe('messagesFor with overrides', () => {
+  const overrides = {
+    en: { 'nav.reserve_server': 'Free TF2 servers' },
+    ja: { 'nav.reserve_server': '無料TF2サーバー' },
+  };
+
+  it("uses the operator's wording in its language", () => {
+    expect(messagesFor('en', overrides)['nav.reserve_server']).toBe('Free TF2 servers');
+    expect(messagesFor('ja', overrides)['nav.reserve_server']).toBe('無料TF2サーバー');
+    expect(messagesFor('en', overrides)['log.match_flow']).toBe(messagesFor('en')['log.match_flow']);
+  });
+
+  it("keeps another language's own wording over an English override", () => {
+    expect(messagesFor('fi', overrides)['nav.reserve_server']).toBe('Varaa palvelin');
+  });
+
+  it('leaves the strings without overrides as they were', () => {
+    expect(messagesFor('en')['nav.reserve_server']).toBe('Reserve a server');
   });
 });
 
