@@ -15,6 +15,8 @@ Modified on 2026-12-05: Match Flow tooltips and class changes show elapsed
 match time, and class changes show the previous class when known; the dash
 between the scores and between the compared stats stays centered when the two
 values differ in width.
+Modified on 2026-12-06: the compared stats include airshots, with a dash and
+no bar for a side that used no weapon able to score one.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -26,6 +28,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   import { formatWeaponName } from '#lib/utils/weaponNames.js';
   import { classIcon } from '#lib/utils/classIcons.js';
   import { cleanArenaName } from '#lib/utils/arenaNames.js';
+  import { sideAirshots, type SideAirshots } from '#lib/utils/airshots.js';
   import type {
     ParsedMatch,
     KillEvent,
@@ -129,11 +132,13 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   const isOneVsOne = $derived(log.format === '1v1' && players.length === 2);
 
   // Team-aggregated stats for the head-to-head comparison strip.
-  // 1v1: just the player's own stats. 2v2: damage summed, dpm averaged, accuracy weighted by shots fired.
+  // 1v1: just the player's own stats. 2v2: damage summed, dpm averaged, accuracy weighted by shots fired,
+  // airshots summed.
   type SideStats = {
     damage: number;
     dpm: number;
     accuracy: number | null;
+    airshots: SideAirshots;
   };
   function aggregateStats(side: PlayerRecord[]): SideStats {
     const damage = side.reduce((acc, p) => acc + p.stats.damageDone, 0);
@@ -142,7 +147,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     const shotsFired = side.reduce((acc, p) => acc + p.stats.shotsFired, 0);
     const shotsHit = side.reduce((acc, p) => acc + p.stats.shotsHit, 0);
     const accuracy = shotsFired > 0 ? (shotsHit / shotsFired) * 100 : null;
-    return { damage, dpm, accuracy };
+    return { damage, dpm, accuracy, airshots: sideAirshots(side) };
   }
 
   const winnerStats = $derived(aggregateStats(winningPlayers));
@@ -227,6 +232,10 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   function formatAccuracy(acc: number | null): string {
     if (acc === null) return '—';
     return i18n.percent(acc);
+  }
+
+  function formatAirshots(side: SideAirshots): string {
+    return side.possible ? i18n.number(side.count) : '—';
   }
 
   function weaponAccuracy(shotsFired: number, shotsHit: number): string {
@@ -467,6 +476,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
         loserVal: number,
         winnerDisplay: string,
         loserDisplay: string,
+        showBar: boolean = true,
       )}
         {@const total = winnerVal + loserVal}
         {@const winnerPct = total > 0 ? (winnerVal / total) * 100 : 50}
@@ -490,16 +500,18 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
               {loserDisplay}
             </span>
           </div>
-          <div class="h-2 bg-surface-input rounded-full overflow-hidden flex">
-            <div
-              class="{winnerBarClass} h-full opacity-70 transition-all"
-              style="width: {winnerPct}%"
-            ></div>
-            <div
-              class="{loserBarClass} h-full opacity-70 transition-all"
-              style="width: {loserPct}%"
-            ></div>
-          </div>
+          {#if showBar}
+            <div class="h-2 bg-surface-input rounded-full overflow-hidden flex">
+              <div
+                class="{winnerBarClass} h-full opacity-70 transition-all"
+                style="width: {winnerPct}%"
+              ></div>
+              <div
+                class="{loserBarClass} h-full opacity-70 transition-all"
+                style="width: {loserPct}%"
+              ></div>
+            </div>
+          {/if}
         </div>
       {/snippet}
 
@@ -530,6 +542,18 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
               loserStats.accuracy ?? 0,
               formatAccuracy(winnerStats.accuracy),
               formatAccuracy(loserStats.accuracy),
+            )}
+          {/if}
+          {#if winnerStats.airshots.count > 0 || loserStats.airshots.count > 0}
+            <!-- A side whose weapons cannot score airshots gets a dash, and the bar would only
+                 compare it with nothing, so the row has none. -->
+            {@render statRow(
+              i18n.t('log.airshots'),
+              winnerStats.airshots.count,
+              loserStats.airshots.count,
+              formatAirshots(winnerStats.airshots),
+              formatAirshots(loserStats.airshots),
+              winnerStats.airshots.possible && loserStats.airshots.possible,
             )}
           {/if}
         </div>
