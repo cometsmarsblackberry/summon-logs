@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "ダークモードを使用",
-    "use_light_mode": "ライトモードを使用"
+    "use_light_mode": "ライトモードを使用",
+    "reserve_server": "サーバーを予約"
   },
   "footer": {
     "credits": "ログページは{mge_tf}を基にしています。ログの解析には{parser}を使用しています。",

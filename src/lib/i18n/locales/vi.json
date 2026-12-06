@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Dùng chế độ tối",
-    "use_light_mode": "Dùng chế độ sáng"
+    "use_light_mode": "Dùng chế độ sáng",
+    "reserve_server": "Đặt chỗ máy chủ"
   },
   "footer": {
     "credits": "Trang nhật ký được điều chỉnh từ {mge_tf}. Nhật ký được phân tích bằng {parser}.",

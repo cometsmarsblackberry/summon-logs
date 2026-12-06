@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Använd mörkt läge",
-    "use_light_mode": "Använd ljust läge"
+    "use_light_mode": "Använd ljust läge",
+    "reserve_server": "Reservera server"
   },
   "footer": {
     "credits": "Loggsidorna är anpassade från {mge_tf}. Loggarna tolkas med {parser}.",

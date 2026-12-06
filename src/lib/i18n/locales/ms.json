@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Gunakan mod gelap",
-    "use_light_mode": "Gunakan mod cerah"
+    "use_light_mode": "Gunakan mod cerah",
+    "reserve_server": "Tempah pelayan"
   },
   "footer": {
     "credits": "Halaman log diadaptasi daripada {mge_tf}. Log dihuraikan dengan {parser}.",

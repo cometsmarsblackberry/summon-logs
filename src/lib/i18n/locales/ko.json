@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "다크 모드 사용",
-    "use_light_mode": "라이트 모드 사용"
+    "use_light_mode": "라이트 모드 사용",
+    "reserve_server": "서버 예약"
   },
   "footer": {
     "credits": "로그 페이지는 {mge_tf}의 페이지를 바탕으로 만들었습니다. 로그는 {parser}로 분석합니다.",

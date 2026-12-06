@@ -73,7 +73,11 @@
       </a>
       <nav class="flex items-center gap-2 sm:gap-4">
         {#if data.homeUrl}
-          <a href={data.homeUrl} class="text-sm text-text-muted hover:text-text-heading">Summon</a>
+          <a
+            href={data.homeUrl}
+            class="text-right text-sm leading-tight text-text-muted hover:text-text-heading"
+            >{i18n.t('nav.reserve_server')}</a
+          >
         {/if}
         <button
           type="button"

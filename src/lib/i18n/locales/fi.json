@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Käytä tummaa tilaa",
-    "use_light_mode": "Käytä vaaleaa tilaa"
+    "use_light_mode": "Käytä vaaleaa tilaa",
+    "reserve_server": "Varaa palvelin"
   },
   "footer": {
     "credits": "Lokisivut on muokattu {mge_tf}-sivuston pohjalta. Lokit jäsennetään {parser}-kirjastolla.",

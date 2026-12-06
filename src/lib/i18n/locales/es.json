@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Usar modo oscuro",
-    "use_light_mode": "Usar modo claro"
+    "use_light_mode": "Usar modo claro",
+    "reserve_server": "Reservar servidor"
   },
   "footer": {
     "credits": "Páginas de registros adaptadas de {mge_tf}. Registros analizados con {parser}.",

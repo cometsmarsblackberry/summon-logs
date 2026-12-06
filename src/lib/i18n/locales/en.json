@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Use dark mode",
-    "use_light_mode": "Use light mode"
+    "use_light_mode": "Use light mode",
+    "reserve_server": "Reserve a server"
   },
   "footer": {
     "credits": "Log pages adapted from {mge_tf}. Logs parsed with {parser}.",

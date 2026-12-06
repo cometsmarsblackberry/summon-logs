@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "ใช้โหมดมืด",
-    "use_light_mode": "ใช้โหมดสว่าง"
+    "use_light_mode": "ใช้โหมดสว่าง",
+    "reserve_server": "จองเซิร์ฟเวอร์"
   },
   "footer": {
     "credits": "หน้าบันทึกดัดแปลงมาจาก {mge_tf} วิเคราะห์บันทึกด้วย {parser}",

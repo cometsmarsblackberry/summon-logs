@@ -4,7 +4,8 @@
   },
   "nav": {
     "use_dark_mode": "Gamitin ang madilim na mode",
-    "use_light_mode": "Gamitin ang maliwanag na mode"
+    "use_light_mode": "Gamitin ang maliwanag na mode",
+    "reserve_server": "Mag-reserve ng server"
   },
   "footer": {
     "credits": "Hinango ang mga pahina ng log mula sa {mge_tf}. Pina-parse ang mga log gamit ang {parser}.",
