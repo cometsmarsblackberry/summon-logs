@@ -90,6 +90,7 @@ reads them from `.env`; see [`.env.example`](.env.example).
 | `DATABASE_PATH`     | `./data/logs.db`                | SQLite database file                                                  |
 | `PRIVACY_DIR`       | `./privacy`                     | Your privacy policy, shown at `/privacy`; see [Privacy](#privacy)     |
 | `STRINGS_DIR`       | `./strings`                     | Your own wording for some of the site's text; see [Changing the wording](#changing-the-wording) |
+| `THEME_DIR`         | `./theme`                       | Your own stylesheet, fonts and images; see [Theming](#theming)        |
 | `UPLOAD_RATE_LIMIT` | `300`                           | Uploads per minute per key                                            |
 | `SITE_NAME`         | `Summon Logs`                   | Name in the header and page titles                                    |
 | `LOGO_URL`          | (none)                          | Image displayed beside the site name in the header                    |
@@ -150,6 +151,112 @@ the site doesn't have stops it from starting, so a typo can't go unnoticed.
 The files are read at startup; restart the site after changing them. In
 Docker, mount the directory at `/app/strings`, e.g.
 `-v ./strings:/app/strings:ro`.
+
+## Theming
+
+To restyle the site without changing the repository, put a `theme.css` in
+`THEME_DIR`. Every page loads it after the site's own styles. Put the fonts and
+images it uses in the same directory, in folders if you like, and refer to
+them with relative URLs such as `url('fonts/inter.woff2')`. The site serves
+the directory's `.css`, `.woff2`, `.woff`, `.ttf`, `.otf`, `.svg`, `.png`,
+`.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.ico` and `.txt` files, up to
+32 MB in all, and leaves out other files and hidden ones. They are served under
+`/theme/<version>/`, where the version changes whenever a file does, so
+browsers keep them until the theme changes.
+
+The files are read at startup; restart the site after changing them. In
+Docker, mount the directory at `/app/theme`, e.g.
+`-v ./theme:/app/theme:ro`. Only the operator should be able to write to it.
+
+With a theme, the site doesn't load its own web font, Inter for the site name
+in the header, from Bunny Fonts. Put the fonts your theme uses in the
+directory.
+
+The site's own styles are all in
+[cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), so
+any rule in `theme.css` that is not in a layer overrides them, whatever its
+selector. Styles set on the elements themselves still win: the team colours
+around the scores and player names on a log page, and the widths of table
+columns and stat bars, need `!important` to change.
+
+### Colours and fonts
+
+Most colours come from these custom properties. Set them on `:root`:
+
+| Property                 | Used for                                             |
+| ------------------------ | ---------------------------------------------------- |
+| `--color-surface-page`   | Page background                                      |
+| `--color-surface-card`   | Boxes and tables                                     |
+| `--color-surface-input`  | Buttons and highlighted rows                         |
+| `--color-surface-hover`  | Hovered buttons, and grey labels                     |
+| `--color-border-default` | Borders, and lines between rows                      |
+| `--color-border-input`   | Borders of buttons                                   |
+| `--color-text-heading`   | Headings, player names and scores                    |
+| `--color-text-body`      | Text                                                 |
+| `--color-text-label`     | Table headings, and the losing side's name and score |
+| `--color-text-muted`     | Secondary text                                       |
+| `--color-primary-ink`    | Hovered links, and focus outlines                    |
+| `--font-sans`            | Text, apart from the site name                       |
+| `--font-mono`            | Times and other monospaced text                      |
+
+The site follows the visitor's light or dark system setting unless they pick
+one with the button in the header, which sets `data-theme="light"` or
+`data-theme="dark"` on `<html>`. Use
+[`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark)
+for colours that differ between the two, as `src/app.css` does.
+
+### Class names
+
+These class names are meant for themes and are kept when the pages change.
+Don't rely on the Tailwind classes beside them, which change without notice.
+
+| Class                                                   | Element                                                               |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `site-header`, `site-header-content`                    | The header, and the block inside it as wide as the page               |
+| `site-logo`, `site-title`                               | The `LOGO_URL` image and the `SITE_NAME`                              |
+| `site-nav`, `site-home-link`, `site-theme-toggle`       | The header's links, its `HOME_URL` link, and the light or dark button |
+| `site-main`                                             | Everything between the header and the footer                          |
+| `site-footer`, `site-footer-content`                    | The footer, and the block inside it as wide as the page               |
+| `site-footer-links`, `site-language`, `language-select` | The footer's links, and the language form and its menu                |
+| `site-credits`                                          | The credits under the footer's links                                  |
+| `log-list`, `log-filter`                                | The list of logs, and the player it is filtered by                    |
+| `log-page`, `log-section`                               | A log page, and its Kill Events and Chat Log sections                 |
+| `privacy-page`, `policy`                                | The privacy page, and the policy from `PRIVACY_DIR`                   |
+| `error-page`                                            | The page shown for an error, such as a log that doesn't exist         |
+| `card`                                                  | A box, such as the match result on a log page                         |
+| `data-table`                                            | A table, with the box around it                                       |
+| `paginator`                                             | The page buttons under a table                                        |
+| `button`                                                | A button, or a link shown as one                                      |
+| `badge`                                                 | A label, such as 1v1 or Aborted                                       |
+
+For example, a theme with its own font, colours, and tables without a box
+around them:
+
+```css
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/InterVariable.woff2') format('woff2');
+}
+
+:root {
+  --font-sans: Inter, sans-serif;
+  --color-surface-page: light-dark(#f3f6f8, #000000);
+  --color-primary-ink: light-dark(#0284c7, #38bdf8);
+}
+
+.site-title {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.data-table {
+  background: none;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+```
 
 ## Development
 
@@ -223,8 +330,8 @@ at `/app/privacy`, e.g. `-v ./privacy:/app/privacy:ro`.
 Things the policy may want to cover: the player names and Steam IDs in public
 logs and on each player's page, that IP addresses and chat are removed, how
 long logs are kept and how to ask for one to be removed, the `lang` cookie, the
-light or dark mode choice kept in the browser's local storage, and the web font
-loaded from [Bunny Fonts](https://fonts.bunny.net).
+light or dark mode choice kept in the browser's local storage, and, unless you
+use a [theme](#theming), the web font loaded from [Bunny Fonts](https://fonts.bunny.net).
 
 ## Credits
 

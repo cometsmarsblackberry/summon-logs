@@ -1,7 +1,8 @@
 <!--
 Adapted from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Paginator.svelte at commit a2561bf.
 Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-12-01:
-the Previous and Next labels are translated.
+the Previous and Next labels are translated. Modified on 2026-12-07: has the
+paginator class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -75,7 +76,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 </script>
 
 {#if totalPages > 1}
-  <div class="flex items-center justify-between">
+  <div class="paginator flex items-center justify-between">
     {#if showInfo && infoText}
       <div class="text-sm text-text-body">
         {infoText}

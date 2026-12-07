@@ -1,6 +1,7 @@
 <!--
-Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Button.svelte at commit a2561bf,
-unchanged apart from this notice. Copyright (C) 2026 mge.tf contributors.
+Adapted from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Button.svelte at commit a2561bf.
+Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-12-07:
+has the button class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -70,7 +71,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     lg: 'px-6 py-2.5 text-base',
   };
 
-  const base = 'rounded-lg font-medium transition-colors';
+  const base = 'button rounded-lg font-medium transition-colors';
   const classes = $derived(
     `${base} ${sizeClasses[size]} ${variantClasses[variant]} ${extraClass}`.trim(),
   );

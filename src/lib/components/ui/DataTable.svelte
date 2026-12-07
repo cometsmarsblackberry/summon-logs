@@ -1,7 +1,8 @@
 <!--
 Adapted from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/DataTable.svelte at commit a2561bf.
 Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-11-27:
-header tooltips use the title attribute instead of bits-ui.
+header tooltips use the title attribute instead of bits-ui. Modified on 2026-12-07:
+has the data-table class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts" module>
@@ -100,7 +101,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
 {#if data.length === 0}
   <div
-    class="bg-surface-card/80 backdrop-blur border border-border-default rounded-lg py-12 text-center"
+    class="data-table bg-surface-card/80 backdrop-blur border border-border-default rounded-lg py-12 text-center"
   >
     {#if emptyVisual}
       <div class="mb-4 flex justify-center text-text-muted">
@@ -111,7 +112,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   </div>
 {:else}
   <div
-    class="bg-surface-card/80 backdrop-blur border border-border-default rounded-lg overflow-hidden"
+    class="data-table bg-surface-card/80 backdrop-blur border border-border-default rounded-lg overflow-hidden"
   >
     <div
       class="overflow-auto"

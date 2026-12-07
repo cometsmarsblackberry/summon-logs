@@ -14,6 +14,8 @@ export interface Config {
   privacyDir: string;
   /** Directory with the operator's own wording for some strings, one JSON file per language. */
   stringsDir: string;
+  /** Directory with the operator's theme: theme.css and the files it uses. */
+  themeDir: string;
   uploadKeys: UploadKey[];
   uploadsPerMinute: number;
   siteName: string;
@@ -85,6 +87,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     databasePath: env.DATABASE_PATH?.trim() || './data/logs.db',
     privacyDir: env.PRIVACY_DIR?.trim() || './privacy',
     stringsDir: env.STRINGS_DIR?.trim() || './strings',
+    themeDir: env.THEME_DIR?.trim() || './theme',
     uploadKeys: parseUploadKeys(env.UPLOAD_KEYS),
     uploadsPerMinute,
     siteName: env.SITE_NAME?.trim() || 'Summon Logs',

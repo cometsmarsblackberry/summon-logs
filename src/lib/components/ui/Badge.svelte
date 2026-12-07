@@ -1,7 +1,8 @@
 <!--
 Adapted from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Badge.svelte at commit a2561bf.
 Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-11-27:
-tooltips use the title attribute instead of bits-ui.
+tooltips use the title attribute instead of bits-ui. Modified on 2026-12-07: has the
+badge class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -36,7 +37,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     md: 'px-3 py-1 text-sm',
   };
 
-  const base = 'inline-flex items-center whitespace-nowrap rounded-full font-medium';
+  const base = 'badge inline-flex items-center whitespace-nowrap rounded-full font-medium';
   const classes = $derived(
     `${base} ${sizeClasses[size]} ${colorClasses[color]} ${extraClass}`.trim(),
   );

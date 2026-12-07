@@ -56,9 +56,9 @@
   {/if}
 </svelte:head>
 
-<div class="min-h-full flex flex-col bg-surface-page">
-  <header class="border-b border-border-default">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+<div class="site min-h-full flex flex-col bg-surface-page">
+  <header class="site-header border-b border-border-default">
+    <div class="site-header-content max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
         {#if data.logoUrl}
           <img
@@ -66,22 +66,22 @@
             alt=""
             width="28"
             height="28"
-            class="size-7 shrink-0 object-contain"
+            class="site-logo size-7 shrink-0 object-contain"
           />
         {/if}
         <span class="site-title text-lg font-semibold">{data.siteName}</span>
       </a>
-      <nav class="flex items-center gap-2 sm:gap-4">
+      <nav class="site-nav flex items-center gap-2 sm:gap-4">
         {#if data.homeUrl}
           <a
             href={data.homeUrl}
-            class="text-right text-sm leading-tight text-text-muted hover:text-text-heading"
+            class="site-home-link text-right text-sm leading-tight text-text-muted hover:text-text-heading"
             >{i18n.t('nav.reserve_server')}</a
           >
         {/if}
         <button
           type="button"
-          class="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-input hover:text-text-heading focus-visible:outline-primary-ink"
+          class="site-theme-toggle inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-input hover:text-text-heading focus-visible:outline-primary-ink"
           aria-label={themeLabel}
           title={themeLabel}
           onclick={toggleTheme}
@@ -105,14 +105,14 @@
     </div>
   </header>
 
-  <main class="flex-1">
+  <main class="site-main flex-1">
     {@render children()}
   </main>
 
-  <footer class="border-t border-border-default">
-    <div class="max-w-4xl mx-auto px-4 py-4 text-text-muted">
+  <footer class="site-footer border-t border-border-default">
+    <div class="site-footer-content max-w-4xl mx-auto px-4 py-4 text-text-muted">
       <div class="flex flex-col items-center justify-between gap-2 text-sm sm:flex-row">
-        <div class="flex flex-wrap items-center justify-center gap-4">
+        <div class="site-footer-links flex flex-wrap items-center justify-center gap-4">
           <a href={data.sourceUrl} class="hover:text-text-heading">{i18n.t('footer.source_code')}</a>
           {#if data.hasPrivacyPage}
             <a href="/privacy" class="hover:text-text-heading">{i18n.t('footer.privacy')}</a>
@@ -126,7 +126,7 @@
           {/if}
         </div>
         <!-- Without JavaScript the menu has no effect, as on Summon. -->
-        <form method="POST" action="/set-language" class="flex items-center gap-1">
+        <form method="POST" action="/set-language" class="site-language flex items-center gap-1">
           <input type="hidden" name="redirect" value={page.url.pathname + page.url.search} />
           <span aria-hidden="true">🌐</span>
           <select
@@ -141,7 +141,7 @@
           </select>
         </form>
       </div>
-      <p class="mt-2 text-center text-xs sm:text-left">
+      <p class="site-credits mt-2 text-center text-xs sm:text-left">
         {#each i18n.parts('footer.credits') as part, i (i)}
           {#if typeof part === 'string'}
             {part}
@@ -155,18 +155,3 @@
     </div>
   </footer>
 </div>
-
-<style>
-  .site-title {
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-    color: light-dark(#475569, #a1a1aa);
-  }
-
-  .language-select {
-    /* As wide as the chosen language, not the longest one, where supported. */
-    field-sizing: content;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M3 5l3 3 3-3'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right center;
-  }
-</style>

@@ -7,6 +7,8 @@ node_modules/
 /privacy/
 # The operator's own wording; see STRINGS_DIR in the README.
 /strings/
+# The operator's own theme; see THEME_DIR in the README.
+/theme/
 .env
 .env.*
 !.env.example

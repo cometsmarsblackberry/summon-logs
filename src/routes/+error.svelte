@@ -12,7 +12,7 @@
   <title>{siteName ? `${page.status} — ${siteName}` : String(page.status)}</title>
 </svelte:head>
 
-<div class="max-w-4xl mx-auto px-4 py-16 text-center">
+<div class="error-page max-w-4xl mx-auto px-4 py-16 text-center">
   <h1 class="text-5xl font-black text-text-heading mb-2">
     {notFound
       ? i18n.t('error.not_found_heading')

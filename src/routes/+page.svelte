@@ -6,7 +6,8 @@ the list lives at the site root, links point at this site, and a filtered
 player's name links to their Steam profile. Modified on 2026-12-01: text is
 translated, and the format and date columns are wider to fit translations.
 Modified on 2026-12-03: the map column shows the map's short name, with the
-full file name as a tooltip.
+full file name as a tooltip. Modified on 2026-12-07: the list has the log-list
+class, and the player filter the log-filter class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -72,11 +73,11 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   <meta name="twitter:title" content={pageTitle} />
 </svelte:head>
 
-<div class="max-w-4xl mx-auto px-4 pt-4 pb-8 [&_table]:min-w-[50rem]">
+<div class="log-list max-w-4xl mx-auto px-4 pt-4 pb-8 [&_table]:min-w-[50rem]">
   <h1 class="sr-only">{i18n.t('home.title')}</h1>
   {#if filterPlayer}
     <div
-      class="flex items-center justify-between gap-3 mb-6 px-4 py-3 rounded-lg bg-surface-card border border-border-default"
+      class="log-filter flex items-center justify-between gap-3 mb-6 px-4 py-3 rounded-lg bg-surface-card border border-border-default"
     >
       <span class="text-sm text-text-body">
         {#each i18n.parts('home.logs_for') as part, i (i)}

@@ -1,6 +1,7 @@
 <!--
-Copied from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Card.svelte at commit a2561bf,
-unchanged apart from this notice. Copyright (C) 2026 mge.tf contributors.
+Adapted from mge.tf (https://github.com/mgetf/website-next), src/lib/components/ui/Card.svelte at commit a2561bf.
+Copyright (C) 2026 mge.tf contributors. Modified for summon-logs on 2026-12-07:
+has the card class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -25,7 +26,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
     lg: 'p-8',
   };
 
-  const base = 'bg-surface-card border border-border-default rounded-lg';
+  const base = 'card bg-surface-card border border-border-default rounded-lg';
   const classes = $derived(`${base} ${extraClass}`.trim());
   const contentPadding = $derived(paddingClasses[padding]);
 </script>

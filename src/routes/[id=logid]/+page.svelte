@@ -17,6 +17,8 @@ between the scores and between the compared stats stays centered when the two
 values differ in width.
 Modified on 2026-12-06: the compared stats include airshots, with a dash and
 no bar for a side that used no weapon able to score one.
+Modified on 2026-12-07: the page has the log-page class, and the Kill Events and
+Chat Log sections the log-section class, which themes can style.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -333,7 +335,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
   {/each}
 {/snippet}
 
-<div class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+<div class="log-page max-w-4xl mx-auto px-4 py-8 space-y-8">
   <!-- Match result hero — the headline of the page -->
   <Card padding="lg">
     <div class="@container space-y-8">
@@ -764,7 +766,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
   <!-- Kill Events Timeline — collapsed by default; the match flow bar above is the at-a-glance story -->
   {#if killEvents.length > 0}
-    <details class="group">
+    <details class="log-section group">
       <summary
         class="cursor-pointer list-none flex items-center justify-between gap-3 py-3 px-4 rounded-lg bg-surface-card border border-border-default hover:bg-surface-hover transition-colors"
       >
@@ -853,7 +855,7 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
   <!-- Chat Log — collapsed by default -->
   {#if log.parsedData.chat.length > 0}
-    <details class="group">
+    <details class="log-section group">
       <summary
         class="cursor-pointer list-none flex items-center justify-between gap-3 py-3 px-4 rounded-lg bg-surface-card border border-border-default hover:bg-surface-hover transition-colors"
       >
