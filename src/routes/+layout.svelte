@@ -5,12 +5,14 @@
   import { page } from '$app/state';
   import { createI18n, LOCALE_NAMES, SUPPORTED_LOCALES } from '#lib/i18n/index.js';
   import { setI18n } from '#lib/i18n/context.js';
+  import { splitSiteName } from '#lib/utils/siteName.js';
   import type { LayoutData } from './$types';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   const i18n = setI18n(createI18n(() => data));
   const description = $derived(i18n.t('meta.description'));
   const pageUrl = $derived(data.publicUrl + page.url.pathname);
+  const siteTitle = $derived(splitSiteName(data.siteName));
 
   const systemDark = new MediaQuery('(prefers-color-scheme: dark)');
   let selectedTheme = $state('');
@@ -69,7 +71,9 @@
             class="site-logo size-7 shrink-0 object-contain"
           />
         {/if}
-        <span class="site-title text-lg font-semibold">{data.siteName}</span>
+        <span class="site-title text-lg font-semibold"
+          >{siteTitle.name}{#if siteTitle.suffix}<span class="site-title-tld">{siteTitle.suffix}</span>{/if}</span
+        >
       </a>
       <nav class="site-nav flex items-center gap-2 sm:gap-4">
         {#if data.homeUrl}
@@ -114,8 +118,8 @@
       <div class="flex flex-col items-center justify-between gap-2 text-sm sm:flex-row">
         <div class="site-footer-links flex flex-wrap items-center justify-center gap-4">
           <a href={data.sourceUrl} class="hover:text-text-heading">{i18n.t('footer.source_code')}</a>
-          {#if data.hasPrivacyPage}
-            <a href="/privacy" class="hover:text-text-heading">{i18n.t('footer.privacy')}</a>
+          {#if data.privacyUrl}
+            <a href={data.privacyUrl} class="hover:text-text-heading">{i18n.t('footer.privacy')}</a>
           {/if}
           {#if data.discordUrl}
             <a href={data.discordUrl} aria-label="Discord" title="Discord" class="hover:text-text-heading">

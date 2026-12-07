@@ -89,6 +89,7 @@ reads them from `.env`; see [`.env.example`](.env.example).
 | `UPLOAD_KEYS`       | (none)                          | Comma-separated `name:key` pairs; keys need at least 32 characters    |
 | `DATABASE_PATH`     | `./data/logs.db`                | SQLite database file                                                  |
 | `PRIVACY_DIR`       | `./privacy`                     | Your privacy policy, shown at `/privacy`; see [Privacy](#privacy)     |
+| `PRIVACY_URL`       | (none)                          | Your privacy policy on another site, instead of `PRIVACY_DIR`         |
 | `STRINGS_DIR`       | `./strings`                     | Your own wording for some of the site's text; see [Changing the wording](#changing-the-wording) |
 | `THEME_DIR`         | `./theme`                       | Your own stylesheet, fonts and images; see [Theming](#theming)        |
 | `UPLOAD_RATE_LIMIT` | `300`                           | Uploads per minute per key                                            |
@@ -214,6 +215,7 @@ Don't rely on the Tailwind classes beside them, which change without notice.
 | ------------------------------------------------------- | --------------------------------------------------------------------- |
 | `site-header`, `site-header-content`                    | The header, and the block inside it as wide as the page               |
 | `site-logo`, `site-title`                               | The `LOGO_URL` image and the `SITE_NAME`                              |
+| `site-title-tld`                                        | The end of a `SITE_NAME` such as `logs.example.com`, from the last dot |
 | `site-nav`, `site-home-link`, `site-theme-toggle`       | The header's links, its `HOME_URL` link, and the light or dark button |
 | `site-main`                                             | Everything between the header and the footer                          |
 | `site-footer`, `site-footer-content`                    | The footer, and the block inside it as wide as the page               |
@@ -326,6 +328,11 @@ and tables, without `<html>` or `<body>`. It is inserted as is, so only the
 operator should be able to write to the directory. The files are read at
 startup; restart the site after changing them. In Docker, mount the directory
 at `/app/privacy`, e.g. `-v ./privacy:/app/privacy:ro`.
+
+If your policy is on another site, such as the main site of the community the
+logs belong to, set `PRIVACY_URL` to it instead. The footer's "Privacy" link
+then goes there, and `/privacy` redirects to it. The site won't start with a
+policy in both places.
 
 Things the policy may want to cover: the player names and Steam IDs in public
 logs and on each player's page, that IP addresses and chat are removed, how

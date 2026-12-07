@@ -61,6 +61,7 @@ describe('loadConfig', () => {
     expect(config.publicUrl).toBe('https://logs.example.com');
     expect(config.databasePath).toBe('./data/logs.db');
     expect(config.privacyDir).toBe('./privacy');
+    expect(config.privacyUrl).toBeNull();
     expect(config.siteName).toBe('Summon Logs');
     expect(config.homeUrl).toBeNull();
     expect(config.sourceUrl).toBe('https://github.com/cometsmarsblackberry/summon-logs');
@@ -80,6 +81,12 @@ describe('loadConfig', () => {
     expect(config.logoUrl).toBe('https://cdn.example.com/logo.svg?version=2');
     expect(config.faviconUrl).toBe('https://logs.example.com/branding/icon.svg');
     expect(config.ogImageUrl).toBe('https://cdn.example.com/preview/');
+  });
+
+  it('needs an absolute privacy policy URL', () => {
+    const config = loadConfig({ PUBLIC_URL: 'https://x.test', PRIVACY_URL: ' https://example.com/privacy ' });
+    expect(config.privacyUrl).toBe('https://example.com/privacy');
+    expect(() => loadConfig({ PUBLIC_URL: 'https://x.test', PRIVACY_URL: '/privacy' })).toThrow(/absolute URL/);
   });
 
   it('rejects a bad rate limit', () => {

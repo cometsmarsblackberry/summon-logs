@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadPrivacyPages, privacyPageFor } from '../src/lib/server/privacy.ts';
+import { loadPrivacyPages, privacyLink, privacyPageFor } from '../src/lib/server/privacy.ts';
 
 describe('loadPrivacyPages', () => {
   let dir: string;
@@ -52,5 +52,19 @@ describe('privacyPageFor', () => {
   it("picks the visitor's language, or English", () => {
     expect(privacyPageFor(pages, 'fi')).toEqual({ html: '<p>Suomi</p>', locale: 'fi' });
     expect(privacyPageFor(pages, 'ja')).toEqual({ html: '<p>English</p>', locale: 'en' });
+  });
+});
+
+describe('privacyLink', () => {
+  const pages = { en: '<p>English</p>' };
+
+  it('links to PRIVACY_URL, the policy from PRIVACY_DIR, or nothing', () => {
+    expect(privacyLink('https://example.com/privacy', null)).toBe('https://example.com/privacy');
+    expect(privacyLink(null, pages)).toBe('/privacy');
+    expect(privacyLink(null, null)).toBeNull();
+  });
+
+  it('refuses a policy in both places', () => {
+    expect(() => privacyLink('https://example.com/privacy', pages)).toThrow(/use one or the other/);
   });
 });

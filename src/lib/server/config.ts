@@ -12,6 +12,8 @@ export interface Config {
   databasePath: string;
   /** Directory with the operator's privacy policy, one HTML file per language. */
   privacyDir: string;
+  /** The operator's privacy policy on another site, used instead of privacyDir. */
+  privacyUrl: string | null;
   /** Directory with the operator's own wording for some strings, one JSON file per language. */
   stringsDir: string;
   /** Directory with the operator's theme: theme.css and the files it uses. */
@@ -86,6 +88,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     publicUrl,
     databasePath: env.DATABASE_PATH?.trim() || './data/logs.db',
     privacyDir: env.PRIVACY_DIR?.trim() || './privacy',
+    privacyUrl: optionalUrl('PRIVACY_URL', env.PRIVACY_URL),
     stringsDir: env.STRINGS_DIR?.trim() || './strings',
     themeDir: env.THEME_DIR?.trim() || './theme',
     uploadKeys: parseUploadKeys(env.UPLOAD_KEYS),
