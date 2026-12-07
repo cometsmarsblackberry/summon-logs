@@ -43,18 +43,30 @@ jobs:
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" .
 
-      - name: Verify container health
+      - name: Verify container health and preview images
         run: |
-          id=$(docker run -d --health-interval=1s -e PUBLIC_URL=http://localhost:3000 summon-logs:ci)
+          key=$(openssl rand -hex 32)
+          id=$(docker run -d --health-interval=1s -p 127.0.0.1:3000:3000 \
+            -e PUBLIC_URL=http://localhost:3000 -e UPLOAD_KEYS="ci:$key" summon-logs:ci)
           trap 'docker rm -fv "$id"' EXIT
           for _ in {1..30}; do
             if [ "$(docker inspect -f '{{.State.Health.Status}}' "$id")" = healthy ]; then
-              exit 0
+              break
             fi
             sleep 1
           done
-          docker logs "$id"
-          exit 1
+          if [ "$(docker inspect -f '{{.State.Health.Status}}' "$id")" != healthy ]; then
+            docker logs "$id"
+            exit 1
+          fi
+
+          # The preview image needs resvg and the fonts that the image copies
+          # into node_modules, which the tests outside the image don't check.
+          jq -n --rawfile log tests/fixtures/mge/1v1-soldier.log '{matchid: "ci", log: $log}' |
+            curl -sSf -H "Authorization: Bearer $key" -H 'Content-Type: application/json' \
+              --data-binary @- http://127.0.0.1:3000/api/v1/logs/upload
+          curl -sSf -o preview.png http://127.0.0.1:3000/1/preview.png || { docker logs "$id"; exit 1; }
+          file preview.png | grep -q 'PNG image data, 1200 x 630'
 
       - name: Save tested image
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

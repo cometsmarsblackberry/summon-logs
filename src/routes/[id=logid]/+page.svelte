@@ -19,6 +19,7 @@ Modified on 2026-12-06: the compared stats include airshots, with a dash and
 no bar for a side that used no weapon able to score one.
 Modified on 2026-12-07: the page has the log-page class, and the Kill Events and
 Chat Log sections the log-section class, which themes can style.
+Modified on 2026-12-08: link previews show the result and score.
 Licensed under AGPL-3.0-or-later; see LICENSE.
 -->
 <script lang="ts">
@@ -57,8 +58,14 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
   let {
     data,
-  }: { data: { log: PageLog; profileSteamIds: Record<string, string>; siteName: string } } =
-    $props();
+  }: {
+    data: {
+      log: PageLog;
+      profileSteamIds: Record<string, string>;
+      siteName: string;
+      previewTitle: string | null;
+    };
+  } = $props();
   const i18n = getI18n();
 
   function playerLink(steamId3: string): string | null {
@@ -322,8 +329,9 @@ Licensed under AGPL-3.0-or-later; see LICENSE.
 
 <svelte:head>
   <title>{pageTitle}</title>
-  <meta property="og:title" content={pageTitle} />
-  <meta name="twitter:title" content={pageTitle} />
+  <!-- Previews show the site name on their own, so the title is only the result. -->
+  <meta property="og:title" content={data.previewTitle ?? pageTitle} />
+  <meta name="twitter:title" content={data.previewTitle ?? pageTitle} />
 </svelte:head>
 
 {#snippet classIcons(player: PlayerRecord, iconClass: string)}

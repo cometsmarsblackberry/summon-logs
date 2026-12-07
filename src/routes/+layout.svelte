@@ -10,7 +10,10 @@
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   const i18n = setI18n(createI18n(() => data));
-  const description = $derived(i18n.t('meta.description'));
+  const description = $derived(page.data.description ?? i18n.t('meta.description'));
+  const image = $derived(
+    page.data.image ?? (data.ogImageUrl ? { url: data.ogImageUrl, alt: data.siteName } : null),
+  );
   const pageUrl = $derived(data.publicUrl + page.url.pathname);
   const siteTitle = $derived(splitSiteName(data.siteName));
 
@@ -48,13 +51,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content={pageUrl} />
   <meta property="og:description" content={description} />
-  <meta name="twitter:card" content={data.ogImageUrl ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
   <meta name="twitter:description" content={description} />
-  {#if data.ogImageUrl}
-    <meta property="og:image" content={data.ogImageUrl} />
-    <meta property="og:image:alt" content={data.siteName} />
-    <meta name="twitter:image" content={data.ogImageUrl} />
-    <meta name="twitter:image:alt" content={data.siteName} />
+  {#if image}
+    <meta property="og:image" content={image.url} />
+    {#if 'width' in image}
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+    {/if}
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:image" content={image.url} />
+    <meta name="twitter:image:alt" content={image.alt} />
   {/if}
 </svelte:head>
 

@@ -74,11 +74,32 @@ to describe a log they link to.
 
 The stored log as plain text.
 
+### `GET /<id>/preview.png`
+
+The log's image for link previews; see [Link previews](#link-previews).
+
 ### `GET /health`
 
 `{ "ok": true }` when the site can read its database.
 
-## Configuration
+## Link previews
+
+When a log page is shared in Discord, Slack, on social sites and so on, the
+preview shows the result as its title, such as "SoldierBoy defeated QuickScout
+20–5", and the format, game mode, map, arena, duration and date as its
+description. Its image, at `/<id>/preview.png`, shows the same as the top of
+the log page: the score, the players with their classes in their team colours,
+and the match details. Other pages use `OG_IMAGE_URL`.
+
+The image is drawn the first time it is asked for, in the site's own dark
+colours whatever the [theme](#theming), and is the same for every visitor, so
+its few words, such as "Aborted", are in English (your
+[wording](#changing-the-wording) included). It is served with a day's
+`Cache-Control`, so a CDN can keep it. Player names in Latin, Cyrillic, Greek,
+Vietnamese, Japanese, Chinese, Korean and Thai script are drawn, as are most
+symbols, emoji and the mathematical letters some names use. Right-to-left
+scripts such as Arabic and Hebrew are not.
+
 
 Set these as environment variables. When running from a checkout, Bun also
 reads them from `.env`; see [`.env.example`](.env.example).
@@ -96,7 +117,7 @@ reads them from `.env`; see [`.env.example`](.env.example).
 | `SITE_NAME`         | `Summon Logs`                   | Name in the header and page titles                                    |
 | `LOGO_URL`          | (none)                          | Image displayed beside the site name in the header                    |
 | `FAVICON_URL`       | (none)                          | Browser tab icon                                                      |
-| `OG_IMAGE_URL`      | (none)                          | Image used in social link previews                                    |
+| `OG_IMAGE_URL`      | (none)                          | Image for link previews of pages other than logs                      |
 | `HOME_URL`          | (none)                          | Summon instance linked from the header                                 |
 | `DISCORD_URL`       | (none)                          | Community Discord invite linked from the footer                        |
 | `SOURCE_URL`        | this repository                 | Link to the source code in the footer; required by the AGPL, see below |
@@ -265,7 +286,7 @@ around them:
 Requires [Bun](https://bun.com).
 
 ```bash
-bun install
+bun install            # includes about 230 MB of fonts for the preview images
 cp .env.example .env   # then set UPLOAD_KEYS
 bun run dev            # http://localhost:5173
 bun test
@@ -354,6 +375,11 @@ use a [theme](#theming), the web font loaded from [Bunny Fonts](https://fonts.bu
   what changed.
 - The class icons in `src/lib/assets/icons/tf/` come from website-next. Team
   Fortress 2 and its artwork belong to Valve.
+- The preview images are drawn with Inter, Copyright (c) 2016 The Inter
+  Project Authors, and Noto Sans JP, SC, KR, Thai, Math, Symbols, Symbols 2
+  and Noto Emoji, Copyright Google, under the SIL Open Font License 1.1,
+  from [Fontsource](https://fontsource.org). The Docker image carries each
+  font's licence in `node_modules/@fontsource/<font>/LICENSE`.
 
 ## License
 

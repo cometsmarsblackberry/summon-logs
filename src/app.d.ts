@@ -7,7 +7,12 @@ declare global {
     interface Locals {
       locale: Locale;
     }
-    // interface PageData {}
+    interface PageData {
+      /** The page's own description and link preview text, instead of the site's. */
+      description?: string;
+      /** The page's own link preview image, instead of OG_IMAGE_URL. */
+      image?: { url: string; width: number; height: number; alt: string };
+    }
     // interface PageState {}
     // interface Platform {}
   }
