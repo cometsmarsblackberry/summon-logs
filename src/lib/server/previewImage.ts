@@ -1,7 +1,11 @@
-// The image shown in link previews of a log page: the score, the players and
-// their classes, and the match details, laid out like the top of the log page
-// in its dark colours. satori lays the card out and draws it as SVG, and resvg
-// turns that into a PNG.
+// The image shown in link previews of a log page: the score and the players
+// with their classes, laid out like the top of the log page in its dark
+// colours. satori lays the card out and draws it as SVG, and resvg turns that
+// into a PNG.
+//
+// Chat apps show the image at about a third of its size, so it holds only what
+// stays readable there. The map, arena, duration and date are in the link
+// preview's description instead, which most apps print next to the image.
 //
 // The image is the same for every visitor, so a CDN can cache it: its text is
 // in English, with the operator's English wording from STRINGS_DIR, like the
@@ -10,7 +14,6 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import type { I18n } from '#lib/i18n/index.js';
 import type { PlayerRecord, Team } from '#lib/types/matchLog.js';
-import { matchDetails } from '#lib/utils/linkPreview.js';
 import type { LogDetail } from './logs.js';
 import { baseFonts, fallbackFonts, type PreviewFont } from './previewFonts.js';
 
@@ -20,7 +23,6 @@ export const PREVIEW_IMAGE_HEIGHT = 630;
 // Tailwind's colours as the site's dark theme uses them, in sRGB.
 const COLORS = {
   background: '#18181b', // zinc-900, --color-surface-card
-  border: '#27272a', // zinc-800, --color-border-default
   heading: '#ffffff', // --color-text-heading
   label: '#d1d5dc', // gray-300, --color-text-label
   body: '#99a1af', // gray-400, --color-text-body
@@ -47,19 +49,7 @@ export interface PreviewImageOptions {
   i18n: I18n;
 }
 
-type PreviewLog = Pick<
-  LogDetail,
-  | 'map'
-  | 'arena'
-  | 'gamemode'
-  | 'format'
-  | 'aborted'
-  | 'durationSec'
-  | 'startedAt'
-  | 'uploadedAt'
-  | 'preview'
-  | 'parsedData'
->;
+type PreviewLog = Pick<LogDetail, 'gamemode' | 'format' | 'aborted' | 'preview' | 'parsedData'>;
 
 interface Side {
   players: PlayerRecord[];
@@ -139,23 +129,21 @@ const ICON_GAP = 18;
 // As on the page, long names get a smaller font. A name too long even for the
 // smallest size is cut off with an ellipsis.
 function nameFontSize(name: string, rows: number, iconsWidth: number): number {
-  const largest = rows > 1 ? 52 : 64;
+  const largest = rows > 1 ? 58 : 72;
   const smallest = 36;
-  // The team-coloured shadow needs a few pixels to the right of the name.
-  const room = COLUMN_WIDTH - iconsWidth - 6;
+  const room = COLUMN_WIDTH - iconsWidth;
   return Math.max(smallest, Math.min(largest, Math.floor(room / Math.max(nameWidthInEms(name), 1))));
 }
 
 const MAX_ICONS = 3;
 
 function playerRow(player: PlayerRecord, side: Side, align: 'left' | 'right', rows: number, icons: ClassIcons): SatoriElement {
-  const iconSize = rows > 1 ? 48 : 60;
+  const iconSize = rows > 1 ? 54 : 66;
   const classes = (player.classes?.length ? player.classes : [player.startClass])
     .map((cls) => icons[cls.toLowerCase()])
     .filter((icon): icon is string => Boolean(icon))
     .slice(0, MAX_ICONS);
   const fontSize = nameFontSize(player.name, rows, classes.length * (iconSize + ICON_GAP));
-  const shadow = Math.round(fontSize * (side.highlighted ? 0.08 : 0.045));
   const iconElements = classes.map(
     (src): SatoriElement => ({
       type: 'img',
@@ -176,13 +164,10 @@ function playerRow(player: PlayerRecord, side: Side, align: 'left' | 'right', ro
       overflow: 'hidden',
       whiteSpace: 'nowrap',
       textOverflow: 'ellipsis',
-      paddingBottom: shadow,
-      paddingRight: shadow,
       fontSize,
       fontWeight: 700,
       lineHeight: 1.25,
       color: side.highlighted ? COLORS.heading : COLORS.label,
-      textShadow: `${shadow}px ${shadow}px 0 ${teamColor(side.team, side.highlighted)}`,
     },
     player.name,
   );
@@ -211,12 +196,12 @@ function playerColumn(side: Side, align: 'left' | 'right', icons: ClassIcons): S
 }
 
 function score(side: Side, align: 'left' | 'right'): SatoriElement {
-  const shadow = side.highlighted ? 12 : 8;
+  const shadow = side.highlighted ? 14 : 9;
   return div(
     { flex: 1, justifyContent: align === 'right' ? 'flex-end' : 'flex-start' },
     div(
       {
-        fontSize: 190,
+        fontSize: 220,
         fontWeight: 900,
         lineHeight: 1,
         letterSpacing: '-0.02em',
@@ -270,19 +255,6 @@ function card(log: PreviewLog, [left, right]: [Side, Side], options: PreviewImag
         playerColumn(left, 'right', options.classIcons),
         playerColumn(right, 'left', options.classIcons),
       ),
-    ),
-    // Map, arena, duration and date.
-    div(
-      {
-        paddingTop: 26,
-        borderTop: `2px solid ${COLORS.border}`,
-        fontSize: 30,
-        fontWeight: 600,
-        color: COLORS.body,
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-      },
-      matchDetails(log, i18n).join('  ·  '),
     ),
   );
 }

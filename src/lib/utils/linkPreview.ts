@@ -41,8 +41,8 @@ export function logLinkPreview(log: PreviewLog, i18n: I18n): LinkPreview {
   return { title, description: parts.join(' · ') };
 }
 
-/** Map, arena, duration and date, as the description and the preview image show them. */
-export function matchDetails(
+/** Map, arena, duration and date, as the description shows them. */
+function matchDetails(
   log: Pick<PreviewLog, 'map' | 'arena' | 'durationSec' | 'startedAt' | 'uploadedAt'>,
   i18n: I18n,
 ): string[] {

@@ -87,9 +87,10 @@ The log's image for link previews; see [Link previews](#link-previews).
 When a log page is shared in Discord, Slack, on social sites and so on, the
 preview shows the result as its title, such as "SoldierBoy defeated QuickScout
 20–5", and the format, game mode, map, arena, duration and date as its
-description. Its image, at `/<id>/preview.png`, shows the same as the top of
-the log page: the score, the players with their classes in their team colours,
-and the match details. Other pages use `OG_IMAGE_URL`.
+description. Its image, at `/<id>/preview.png`, shows the score in the team
+colours and the players with their classes, as the top of the log page does.
+The match details are left to the description, which most apps print next to
+the image. Other pages use `OG_IMAGE_URL`.
 
 The image is drawn the first time it is asked for, in the site's own dark
 colours whatever the [theme](#theming), and is the same for every visitor, so
